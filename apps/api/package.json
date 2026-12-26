@@ -1,0 +1,15 @@
+{
+  "name": "@streamx/api",
+  "version": "1.0.35",
+  "private": true,
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "express": "^4.21.0",
+    "pg": "^8.23.1"
+  }
+}

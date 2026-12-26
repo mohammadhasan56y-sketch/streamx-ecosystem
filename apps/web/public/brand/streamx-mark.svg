@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="sxMark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF2D55"/>
+      <stop offset="0.55" stop-color="#FF3B30"/>
+      <stop offset="1" stop-color="#FF9500"/>
+    </linearGradient>
+  </defs>
+  <path d="M88 28 C74 14 40 14 36 36 C33 55 87 52 84 76 C81 98 48 104 32 90" fill="none" stroke="url(#sxMark)" stroke-width="16" stroke-linecap="round"/>
+</svg>

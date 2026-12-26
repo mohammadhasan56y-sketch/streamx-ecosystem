@@ -1,0 +1,17 @@
+{
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "@streamx/ui": "*",
+    "@streamx/api-client": "*"
+  },
+  "name": "@streamx/web",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev -p 3000",
+    "start": "next start -p 3000"
+  },
+  "version": "1.0.35"
+}

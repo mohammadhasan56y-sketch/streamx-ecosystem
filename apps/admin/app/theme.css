@@ -1,0 +1,375 @@
+/* ===== White / black admin theme (owner request) =====
+   Black = the locked preview exactly as before: preview.css is
+   NOT touched, and nothing below restyles the black theme except
+   defining the extra semantic variables at their current literal
+   values (so inline styles can reference them theme-safely).
+   White = html[data-theme="white"] redefines the preview's own
+   variables (--bg/--panel/--text/…) plus those semantic ones,
+   then overrides every place preview/globals/add-content/library
+   CSS hardcoded a dark surface or a light-on-dark text colour.
+   Imported after globals.css in layout.jsx; the html[data-theme]
+   prefix also outranks the per-page CSS (add-content/library),
+   which Next loads after the layout CSS. Artwork tiles, poster
+   art, the video-player preview and the Facebook/Discord/
+   Telegram post mocks stay dark in both themes on purpose —
+   they picture dark media/social surfaces and their white text
+   stays readable there. */
+
+:root{
+  /* semantic colours at their locked-preview (black) values */
+  --danger-text:#ff8296; --amber-text:#ffb224; --green-text:#6fe3b2;
+  --blue-text:#93b9ff; --violet-text:#bda8ff; --cyan-text:#7adcea;
+  --orange-text:#ffb35c; --accent-text:#ffb09a; --link:#ff7a5c;
+  --input-bg:#101013; --inset-bg:#121215; --inset2-bg:#0f0f12;
+  --chip-bg:#141417; --menu-bg:#18181d; --modal-bg:#18181d;
+  --topbar-bg:rgba(11,11,13,.78); --overlay-bg:rgba(5,5,7,.74);
+  --lcard-bg:rgba(19,23,30,.94); --code-bg:#0f0f12; --code-text:#9fb4cc;
+  --hover-bg:rgba(255,255,255,.05); --hover2-bg:rgba(255,255,255,.09);
+  --track-bg:rgba(255,255,255,.09); --tabn-bg:rgba(255,255,255,.12);
+  --selected-bg:#f5f5f3; --selected-text:#111114;
+  --focus-border:rgba(255,255,255,.55); --focus-ring:rgba(255,255,255,.08);
+  --placeholder:#62626c; --wordmark:#fff;
+  --nav-text:#b6b6bf; --nav-icon:#7d7d88; --navgroup:#6a6a74;
+  --btn-bg:rgba(255,255,255,.07); --btn-hover-bg:rgba(255,255,255,.12);
+  --tgl-track:#2e2e36; --tgl-knob:#a9a9b2;
+  --scroll-thumb:#2c2c34; --scroll-thumb-hover:#42424c;
+  --spin-track:rgba(255,255,255,.35); --spin-head:#fff;
+}
+
+/* theme toggle button (topbar + login corner) */
+.themetoggle{width:auto;padding:0 12px;display:inline-flex;gap:7px;
+  font-weight:800;font-size:12.5px;flex:none}
+.login-theme{position:fixed;z-index:50;
+  top:calc(14px + env(safe-area-inset-top,0px));
+  right:calc(14px + env(safe-area-inset-right,0px))}
+@media(max-width:640px){.themelabel{display:none}
+  .themetoggle{padding:0 10px}}
+
+/* ================= WHITE THEME ================= */
+html[data-theme="white"]{
+  --bg:#f4f4f7; --side:#ffffff; --panel:#ffffff; --panel2:#f0f0f4;
+  --raise:#e8e8ee; --line:rgba(17,17,20,.09); --line2:rgba(17,17,20,.18);
+  --text:#141419; --muted:#4e4e59; --faint:#666672;
+  --red:#e01e4f; --orange:#c96a00; --green:#12a56f; --blue:#2563d8;
+  --cyan:#0b7d94; --violet:#6a48d7; --pink:#d6336c;
+  /* --amber/--grad stay: amber is a background/border colour
+     (warnmark, flags) with dark text on it in both themes */
+  --shadow:0 18px 44px rgba(20,20,30,.16);
+  color-scheme:light;
+  --danger-text:#c21847; --amber-text:#8a5a00; --green-text:#08784e;
+  --blue-text:#1d55c0; --violet-text:#5f3fd0; --cyan-text:#0a7286;
+  --orange-text:#b35c00; --accent-text:#c23a12; --link:#c2410c;
+  --input-bg:#ffffff; --inset-bg:#f4f4f7; --inset2-bg:#ececf1;
+  --chip-bg:#ffffff; --menu-bg:#ffffff; --modal-bg:#ffffff;
+  --topbar-bg:rgba(255,255,255,.85); --overlay-bg:rgba(20,20,28,.45);
+  --lcard-bg:rgba(255,255,255,.97); --code-bg:#f0f0f4; --code-text:#33506e;
+  --hover-bg:rgba(17,17,20,.05); --hover2-bg:rgba(17,17,20,.09);
+  --track-bg:rgba(17,17,20,.12); --tabn-bg:rgba(17,17,20,.09);
+  --selected-bg:#141419; --selected-text:#ffffff;
+  --focus-border:rgba(17,17,20,.5); --focus-ring:rgba(17,17,20,.08);
+  --placeholder:#767680; --wordmark:#141419;
+  --nav-text:#3f3f4a; --nav-icon:#767682; --navgroup:#6e6e7a;
+  --btn-bg:#ffffff; --btn-hover-bg:#f0f0f4;
+  --tgl-track:#cfcfd8; --tgl-knob:#ffffff;
+  --scroll-thumb:#c6c6cf; --scroll-thumb-hover:#a9a9b4;
+  --spin-track:rgba(17,17,20,.22); --spin-head:#141419;
+}
+html[data-theme="white"] body{background:var(--bg);color:var(--text)}
+html[data-theme="white"]{scrollbar-color:var(--scroll-thumb) var(--bg)}
+html[data-theme="white"] ::-webkit-scrollbar-thumb{
+  background:var(--scroll-thumb);border-color:var(--bg)}
+html[data-theme="white"] ::-webkit-scrollbar-thumb:hover{
+  background:var(--scroll-thumb-hover)}
+html[data-theme="white"] ::selection{background:rgba(255,59,48,.28);color:var(--text)}
+html[data-theme="white"] :focus-visible{outline-color:rgba(17,17,20,.8)}
+html[data-theme="white"] a{color:var(--link)}
+
+/* ---- shell: sidebar, topbar, nav ---- */
+html[data-theme="white"] .brand .wordmark{color:var(--wordmark)}
+html[data-theme="white"] .navgroup>div{color:var(--navgroup)}
+html[data-theme="white"] .nav{color:var(--nav-text)}
+html[data-theme="white"] .nav svg{color:var(--nav-icon)}
+html[data-theme="white"] .nav:hover{background:var(--hover-bg);color:var(--text)}
+html[data-theme="white"] .nav:hover svg{color:var(--muted)}
+html[data-theme="white"] .nav.on{background:rgba(17,17,20,.07);color:var(--text)}
+html[data-theme="white"] .nav.on svg{color:#e04a24}
+html[data-theme="white"] .nav .n.cyan{color:#fff}
+html[data-theme="white"] .sidefoot{background:var(--panel2)}
+html[data-theme="white"] .side .livepill{background:var(--hover-bg)}
+html[data-theme="white"] .avatar{color:#fff;border-color:rgba(17,17,20,.14)}
+html[data-theme="white"] .topbar{background:var(--topbar-bg)}
+html[data-theme="white"] .iconbtn{background:var(--hover-bg)}
+html[data-theme="white"] .iconbtn:hover{background:var(--hover2-bg);color:var(--text)}
+html[data-theme="white"] .kbdhint{background:var(--hover-bg)}
+html[data-theme="white"] .livepill{color:var(--green-text)}
+html[data-theme="white"] .previewpill{background:var(--hover-bg);color:var(--muted)}
+html[data-theme="white"] .scrim{background:rgba(20,20,28,.45)}
+html[data-theme="white"] .skip-link{background:#141419;color:#fff}
+
+/* ---- buttons, inputs, tabs, chips, toggles ---- */
+html[data-theme="white"] .btn{background:var(--btn-bg)}
+html[data-theme="white"] .btn:hover{background:var(--btn-hover-bg);
+  border-color:rgba(17,17,20,.3)}
+html[data-theme="white"] .btn.primary{background:var(--grad);color:#fff}
+html[data-theme="white"] .btn.ghost{background:transparent}
+html[data-theme="white"] .btn.ghost:hover{background:var(--hover-bg);color:var(--text)}
+html[data-theme="white"] .btn.danger{color:var(--danger-text)}
+html[data-theme="white"] .btn.danger-quiet{color:var(--danger-text)}
+html[data-theme="white"] .btn.danger-quiet:hover{color:#a3123c}
+html[data-theme="white"] .inp,html[data-theme="white"] select.inp,
+html[data-theme="white"] textarea.inp{background:var(--input-bg)}
+html[data-theme="white"] select.inp{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%234e4e59' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")}
+html[data-theme="white"] .inp:hover{border-color:rgba(17,17,20,.32)}
+html[data-theme="white"] .inp:focus{border-color:var(--focus-border);
+  box-shadow:0 0 0 3px var(--focus-ring)}
+html[data-theme="white"] .inp::placeholder{color:var(--placeholder)}
+html[data-theme="white"] .search{background:var(--input-bg)}
+html[data-theme="white"] .search:focus-within{border-color:var(--focus-border);
+  box-shadow:0 0 0 3px var(--focus-ring)}
+html[data-theme="white"] .one5 .box input::placeholder{color:var(--placeholder)}
+html[data-theme="white"] .tabs{background:var(--inset2-bg)}
+html[data-theme="white"] .tabs button:hover,
+html[data-theme="white"] .tabs a:hover{color:var(--text)}
+html[data-theme="white"] .tabs button.on,html[data-theme="white"] .tabs a.on,
+html[data-theme="white"] .pagetabs button.on,html[data-theme="white"] .chip.on{
+  background:var(--selected-bg);color:var(--selected-text);
+  border-color:var(--selected-bg)}
+html[data-theme="white"] .tabs button.on .tabn,
+html[data-theme="white"] .tabs a.on .tabn{
+  background:rgba(255,255,255,.2);color:#fff}
+html[data-theme="white"] .tabs.brand button.on{background:var(--grad);color:#fff}
+html[data-theme="white"] .pagetabs button{background:var(--chip-bg)}
+html[data-theme="white"] .pagetabs button:hover{color:var(--text);
+  border-color:rgba(17,17,20,.35)}
+html[data-theme="white"] .chip{background:var(--chip-bg)}
+html[data-theme="white"] .chip:hover{color:var(--text);
+  border-color:rgba(17,17,20,.35)}
+html[data-theme="white"] .mchip{background:var(--chip-bg)}
+html[data-theme="white"] .mchip:hover{color:var(--text);
+  border-color:rgba(17,17,20,.35)}
+html[data-theme="white"] .mchip .tk{border-color:#c2c2cc}
+html[data-theme="white"] .mchip.on{color:var(--text)}
+html[data-theme="white"] .mchip .au{color:var(--green-text)}
+html[data-theme="white"] .sx4-rchip{background:var(--chip-bg)}
+html[data-theme="white"] .sx4-rchip:hover{color:var(--text)}
+html[data-theme="white"] .sx4-rchip.on{color:var(--accent-text)}
+html[data-theme="white"] .sx4-rchip .au{color:var(--green-text)}
+html[data-theme="white"] .sx4-rchip .mn{color:var(--amber-text)}
+html[data-theme="white"] .sx5-tabs button{background:var(--chip-bg)}
+html[data-theme="white"] .sx5-tabs button.on{color:var(--accent-text)}
+html[data-theme="white"] .tgl .tr{background:var(--tgl-track)}
+html[data-theme="white"] .tgl .tr::after{background:var(--tgl-knob);
+  box-shadow:0 1px 4px rgba(17,17,20,.3)}
+html[data-theme="white"] .tgl[aria-pressed="true"] .tr,
+html[data-theme="white"] .tgl[aria-checked="true"] .tr{background:#1fae74}
+html[data-theme="white"] .tgl[aria-pressed="true"] .tr::after,
+html[data-theme="white"] .tgl[aria-checked="true"] .tr::after{background:#fff}
+html[data-theme="white"] .tgl[aria-pressed="true"] .st,
+html[data-theme="white"] .tgl[aria-checked="true"] .st{color:var(--green-text)}
+html[data-theme="white"] .spin{border-color:var(--spin-track);
+  border-top-color:var(--spin-head)}
+html[data-theme="white"] .btn.primary .spin,
+html[data-theme="white"] .toast .spin{
+  border-color:rgba(255,255,255,.4);border-top-color:#fff}
+html[data-theme="white"] .reqstar{color:var(--danger-text)}
+
+/* ---- cards, lists, tables ---- */
+html[data-theme="white"] .card,html[data-theme="white"] .stat,
+html[data-theme="white"] .attn,html[data-theme="white"] .pcard,
+html[data-theme="white"] .chan,html[data-theme="white"] .kcard{
+  box-shadow:0 1px 2px rgba(20,20,30,.05)}
+html[data-theme="white"] .attn:hover,html[data-theme="white"] .kcard:hover{
+  border-color:rgba(17,17,20,.25)}
+html[data-theme="white"] .trow:hover{background:var(--hover-bg)}
+html[data-theme="white"] .rowclick:hover{background:var(--hover-bg)}
+html[data-theme="white"] .lib-proc-row:hover{background:var(--hover-bg)}
+html[data-theme="white"] .dots:hover{background:var(--hover2-bg);color:var(--text)}
+html[data-theme="white"] .grip{color:#9a9aa4}
+html[data-theme="white"] .bar,html[data-theme="white"] .scorebar,
+html[data-theme="white"] .reqbar,html[data-theme="white"] .jobbar,
+html[data-theme="white"] .pp-prog{background:var(--track-bg)}
+html[data-theme="white"] .tabn{background:var(--tabn-bg);color:var(--muted)}
+html[data-theme="white"] .tabn.blue{color:var(--blue-text)}
+html[data-theme="white"] .tabn.red{color:var(--danger-text)}
+html[data-theme="white"] .skel{background:linear-gradient(90deg,
+  rgba(17,17,20,.05),rgba(17,17,20,.11),rgba(17,17,20,.05));
+  background-size:200% 100%}
+html[data-theme="white"] .stat .d b{color:var(--green-text)}
+html[data-theme="white"] .tick.flash{color:var(--orange-text)}
+
+/* ---- badges, notes, status text ---- */
+html[data-theme="white"] .b-green{color:var(--green-text)}
+html[data-theme="white"] .b-red{color:var(--danger-text)}
+html[data-theme="white"] .b-amber{color:var(--amber-text)}
+html[data-theme="white"] .b-blue{color:var(--blue-text)}
+html[data-theme="white"] .b-violet{color:var(--violet-text)}
+html[data-theme="white"] .b-cyan{color:var(--cyan-text)}
+html[data-theme="white"] .b-orange{color:var(--orange-text)}
+html[data-theme="white"] .b-grey{background:var(--raise)}
+html[data-theme="white"] .note{color:#274b8f}
+html[data-theme="white"] .note.warn{color:#7a5200}
+html[data-theme="white"] .note.good{color:#0b5c3c}
+html[data-theme="white"] .pp-note{color:#7a5200}
+html[data-theme="white"] .pp-note.green{color:#0b5c3c}
+html[data-theme="white"] .pp-note.red{color:#a3123c}
+html[data-theme="white"] .pp-note.blue{color:#274b8f}
+html[data-theme="white"] .sx-result.yes{color:#0b5c3c}
+html[data-theme="white"] .sx-result.no{color:#a3123c}
+html[data-theme="white"] .sxac-banner.pub{color:#0b5c3c}
+html[data-theme="white"] .sxac-banner.proc{color:#274b8f}
+html[data-theme="white"] .sxac-banner.fail{color:#a3123c}
+html[data-theme="white"] .sxac-warn{color:#7a5200}
+html[data-theme="white"] .pbadge{color:var(--violet-text)}
+html[data-theme="white"] .ownbadge,html[data-theme="white"] .fix{
+  color:var(--green-text)}
+html[data-theme="white"] .trialbadge{color:var(--cyan-text)}
+html[data-theme="white"] .sxid{color:var(--orange-text)}
+html[data-theme="white"] .epchip{background:var(--raise)}
+html[data-theme="white"] .epchip.miss{color:var(--amber-text)}
+html[data-theme="white"] .epcell{background:var(--panel)}
+html[data-theme="white"] .epcell.ok span{color:var(--green-text)}
+html[data-theme="white"] .epcell.miss span{color:var(--amber-text)}
+html[data-theme="white"] .epcell.proc span{color:var(--blue-text)}
+html[data-theme="white"] .sx5-st.ready{color:var(--green-text)}
+html[data-theme="white"] .sx5-st.proc{color:var(--blue-text)}
+html[data-theme="white"] .sx5-st.none{color:var(--amber-text)}
+html[data-theme="white"] .sx5-epno{background:var(--raise)}
+html[data-theme="white"] .sx5-prog{background:var(--track-bg)}
+html[data-theme="white"] .pp-step.done .n{color:var(--green-text)}
+html[data-theme="white"] .pp-step.now .n,html[data-theme="white"] .pp-step.now b,
+html[data-theme="white"] .pp-qpos{color:var(--amber-text)}
+html[data-theme="white"] .pp-step.fail .n,html[data-theme="white"] .pp-step.fail b{
+  color:var(--danger-text)}
+html[data-theme="white"] .pp-ico{color:var(--orange-text)}
+html[data-theme="white"] .pp-ico.sub{color:var(--cyan-text)}
+html[data-theme="white"] .dp-chip{color:var(--amber-text)}
+html[data-theme="white"] .dp-chip.violet{color:var(--violet-text)}
+html[data-theme="white"] .dp-chip.green{color:var(--green-text)}
+html[data-theme="white"] .dp-chip.grey{background:var(--raise)}
+html[data-theme="white"] .dp-chip.red{color:var(--danger-text)}
+html[data-theme="white"] .sx-new{color:var(--amber-text)}
+html[data-theme="white"] .sx-gitem .no{color:var(--amber-text)}
+html[data-theme="white"] .sx2-bicon{color:var(--amber-text)}
+html[data-theme="white"] .empty5{color:var(--danger-text)}
+html[data-theme="white"] .reqi{background:var(--inset-bg)}
+html[data-theme="white"] .reqi.ok .ic5{color:var(--green-text)}
+html[data-theme="white"] .reqi.skip .ic5{background:var(--raise)}
+html[data-theme="white"] .reqi.no small{color:var(--danger-text)}
+
+/* ---- inset surfaces (hardcoded #121215 / #0f0f12 family) ---- */
+html[data-theme="white"] .ptype,html[data-theme="white"] .src,
+html[data-theme="white"] .provbtn,html[data-theme="white"] .fstep,
+html[data-theme="white"] .alertrow,html[data-theme="white"] .picktitle,
+html[data-theme="white"] .rescard,html[data-theme="white"] .best5 span,
+html[data-theme="white"] .pick5,html[data-theme="white"] .castc,
+html[data-theme="white"] .explain,html[data-theme="white"] .proberes.none,
+html[data-theme="white"] .pp-legend .lg,html[data-theme="white"] .pp-found,
+html[data-theme="white"] .sx-door,html[data-theme="white"] .sx-hit,
+html[data-theme="white"] .sx-gitem,html[data-theme="white"] .sx3-bar,
+html[data-theme="white"] #sx-adultfield.sx-adultbar{background:var(--inset-bg)}
+html[data-theme="white"] .explain{color:var(--text)}
+html[data-theme="white"] .one5 .box,html[data-theme="white"] .one5 .yr,
+html[data-theme="white"] .browser,html[data-theme="white"] .burl,
+html[data-theme="white"] .pwaprev,html[data-theme="white"] .sx-noresult,
+html[data-theme="white"] .sx-picksearch,html[data-theme="white"] .sx-otttile,
+html[data-theme="white"] .sx-broken-togglebox,html[data-theme="white"] .sx2-pill,
+html[data-theme="white"] .sx2-togglebox,html[data-theme="white"] .sx3-seg,
+html[data-theme="white"] .sx3-slot,html[data-theme="white"] .sx3-ott,
+html[data-theme="white"] .sx5-ep,html[data-theme="white"] .shotadd{
+  background:var(--inset2-bg)}
+html[data-theme="white"] .one5 .box:focus-within{
+  border-color:var(--focus-border);box-shadow:0 0 0 3px var(--focus-ring)}
+html[data-theme="white"] .bbar{background:var(--panel2)}
+html[data-theme="white"] .sysui{background:var(--inset-bg);border-color:#b9b9c2}
+html[data-theme="white"] .drop{background:var(--inset-bg);
+  border-color:rgba(17,17,20,.28)}
+html[data-theme="white"] .provbtn.on{color:var(--text)}
+html[data-theme="white"] .ptype svg,html[data-theme="white"] .src .ico{
+  color:#e04a24}
+html[data-theme="white"] .farr{color:#e04a24}
+html[data-theme="white"] .castc.dir{background:linear-gradient(165deg,
+  rgba(255,178,36,.14),var(--inset-bg) 62%)}
+html[data-theme="white"] .sx-expand{background:var(--panel2)}
+html[data-theme="white"] .sx-gitem:hover{background:var(--panel)}
+html[data-theme="white"] .sx3-slot .mv:hover{color:var(--text)}
+html[data-theme="white"] .shotadd:hover{color:var(--text)}
+html[data-theme="white"] .decide button{background:var(--chip-bg)}
+html[data-theme="white"] .decide button:hover{color:var(--text)}
+html[data-theme="white"] .decide button.on-y{color:var(--green-text)}
+html[data-theme="white"] .decide button.on-l{color:var(--amber-text)}
+html[data-theme="white"] .decide button.on-n{color:var(--danger-text)}
+
+/* ---- modal, menu, toast, suggest ---- */
+html[data-theme="white"] .overlay{background:var(--overlay-bg)}
+html[data-theme="white"] .modal{background:var(--modal-bg)}
+html[data-theme="white"] .suggest,html[data-theme="white"] .sxac-suggest,
+html[data-theme="white"] .sxac-ms-pop{background:var(--menu-bg)}
+html[data-theme="white"] .sres:hover,html[data-theme="white"] .sres.sel{
+  background:var(--hover-bg)}
+html[data-theme="white"] .rowmenu .sres:hover{background:var(--hover-bg)}
+/* toast stays a dark pill with white text in both themes */
+
+/* ---- login / brand screen ---- */
+html[data-theme="white"] .lcard{background:var(--lcard-bg);
+  box-shadow:0 18px 44px rgba(20,20,30,.14)}
+
+/* ---- code / links ---- */
+html[data-theme="white"] .xmlbox{background:var(--code-bg);color:var(--code-text)}
+html[data-theme="white"] .linkrow .u{color:var(--text)}
+
+/* ---- artwork tiles: white text stays on the art, edge visible ---- */
+html[data-theme="white"] .poster .art,html[data-theme="white"] .rtile,
+html[data-theme="white"] .thumb,html[data-theme="white"] .shot,
+html[data-theme="white"] .colpart,html[data-theme="white"] .dp-art,
+html[data-theme="white"] .sx-hero,html[data-theme="white"] .sx3-art,
+html[data-theme="white"] .sx4-heroprev,html[data-theme="white"] .sxac-pv-poster{
+  border-color:rgba(17,17,20,.14)}
+html[data-theme="white"] .poster .art,html[data-theme="white"] .rtile,
+html[data-theme="white"] .shot,html[data-theme="white"] .colpart,
+html[data-theme="white"] .dp-art,html[data-theme="white"] .sx-hero,
+html[data-theme="white"] .sx3-slide,html[data-theme="white"] .sx3-art{
+  color:#fff}
+html[data-theme="white"] .poster .art{box-shadow:0 10px 22px rgba(20,20,30,.18)}
+html[data-theme="white"] .rtile{box-shadow:0 8px 18px rgba(20,20,30,.16)}
+html[data-theme="white"] .rtile.test{border-color:rgba(17,17,20,.4)}
+
+/* ---- Add Content (sxac-) + Library (lib-) page CSS ---- */
+html[data-theme="white"] .sxac-seg button.on,
+html[data-theme="white"] .sxac-seasons button.on,
+html[data-theme="white"] .sxac-dlqchip.on,
+html[data-theme="white"] .lib-tabs a.on{color:var(--text)}
+html[data-theme="white"] .sxac-closebtn:hover,
+html[data-theme="white"] .sxac-castnav button:hover{color:var(--text);
+  border-color:rgba(17,17,20,.35)}
+html[data-theme="white"] .sxac-ms-btn:hover,
+html[data-theme="white"] .sxac-drop:hover{border-color:rgba(17,17,20,.35)}
+html[data-theme="white"] .sxac-tmdbmark{color:var(--cyan-text)}
+html[data-theme="white"] .sxac-stripstatus b{color:var(--amber-text)}
+html[data-theme="white"] .sxac-stripstatus.proc b{color:var(--blue-text)}
+html[data-theme="white"] .sxac-stripstatus.pub b{color:var(--green-text)}
+html[data-theme="white"] .sxac-ms-btn .more{color:var(--amber-text)}
+html[data-theme="white"] .sxac-rowtag.manual .au{color:var(--amber-text)}
+html[data-theme="white"] .sxac-stages span.on{color:var(--amber-text)}
+html[data-theme="white"] .sxac-stages span.on.blue{color:var(--blue-text)}
+html[data-theme="white"] .sxac-stages span.on.violet{color:var(--violet-text)}
+html[data-theme="white"] .sxac-stages span.on.green{color:var(--green-text)}
+html[data-theme="white"] .sxac-stages span.on.red{color:var(--danger-text)}
+html[data-theme="white"] .sxac-stageline .stg.now{color:var(--blue-text)}
+html[data-theme="white"] .sxac-stageline .stg.now.fetch{color:var(--amber-text)}
+html[data-theme="white"] .sxac-stageline .stg.fail{color:var(--danger-text)}
+html[data-theme="white"] .sxac-pv-meta .star{color:var(--amber-text)}
+html[data-theme="white"] .sxac-dotst{background:#9a9aa4}
+html[data-theme="white"] .lib-count.tone-amber .lib-count-num{
+  color:var(--amber-text)}
+html[data-theme="white"] .lib-count.tone-green .lib-count-num{
+  color:var(--green-text)}
+html[data-theme="white"] .lib-search-clear:hover{color:var(--text)}
+html[data-theme="white"] .sx-and{color:var(--amber-text)}
+html[data-theme="white"] .sxac-step.done .no,
+html[data-theme="white"] .sxac-livebadge,
+html[data-theme="white"] .sxac-ms-opt .tick,
+html[data-theme="white"] .sxac-dlqrow .ok{color:var(--green-text)}
+html[data-theme="white"] .sxac-autotag,
+html[data-theme="white"] .sxac-ms-opt .au,
+html[data-theme="white"] .sxac-rowtag .au{color:var(--cyan-text)}

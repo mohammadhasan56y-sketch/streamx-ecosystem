@@ -1,0 +1,208 @@
+/* Library page only (imported by app/library/page.jsx, so it
+   rides both /library and /library/[tab]). Every selector is
+   .lib- scoped: route CSS is not unloaded on client navigation,
+   so nothing here may restyle another admin page. Full width
+   itself comes from AdminShell (every admin page is wide now);
+   this file only lays out the count strip, tab links, the
+   one-line broken auto-check note, the Draft / Processing /
+   Failed columns and the Logs popup. */
+
+.lib-page { width: 100%; min-width: 0; }
+
+/* Count strip (preview-2): All Content / Published-Ready /
+   Processing / Broken Source. */
+.lib-counts {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px; margin-bottom: 14px;
+}
+.lib-count {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 12px 14px; border: 1px solid var(--line);
+  border-radius: var(--r, 14px); background: var(--panel);
+  text-decoration: none; color: inherit; min-width: 0;
+  transition: border-color .15s ease, background .15s ease;
+}
+.lib-count:hover { border-color: var(--line2, var(--line)); }
+.lib-count.on { border-color: var(--blue, #4c8dff); }
+.lib-count .lib-count-label {
+  font-size: 11px; font-weight: 800; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--faint);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.lib-count .lib-count-num {
+  font-size: 24px; font-weight: 800; line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.lib-count .lib-count-sub { font-size: 12px; color: var(--muted); }
+.lib-count.tone-blue .lib-count-num { color: var(--blue, #4c8dff); }
+.lib-count.tone-amber .lib-count-num { color: var(--amber, #ffb020); }
+.lib-count.tone-green .lib-count-num { color: var(--green, #2fd08c); }
+.lib-count.tone-red .lib-count-num { color: var(--red, #ff2d55); }
+@media (max-width: 760px) {
+  .lib-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lib-count .lib-count-num { font-size: 20px; }
+}
+
+/* Tab bar: real Links (dedicated /library/<tab> URLs) styled
+   exactly like the old tab buttons. */
+.lib-tabs a {
+  padding: 7px 15px; border-radius: 9px; font-weight: 700;
+  font-size: 13px; color: var(--muted); display: inline-flex;
+  gap: 7px; align-items: center; min-height: 36px;
+  text-decoration: none; white-space: nowrap;
+  transition: background .16s ease, color .16s ease;
+}
+.lib-tabs a.on {
+  background: var(--raise); color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+}
+.lib-tabs a:active { transform: scale(.96); }
+@media (max-width: 760px) {
+  .lib-tabs { flex-wrap: nowrap; overflow-x: auto;
+    -webkit-overflow-scrolling: touch; max-width: 100%; }
+  .lib-tabs a { flex: none; min-height: 44px; }
+}
+
+/* Search clear (×) inside the search box. */
+.lib-search-clear {
+  border: 0; background: none; color: var(--faint);
+  font-size: 15px; line-height: 1; padding: 4px 2px;
+  cursor: pointer; flex: none;
+}
+.lib-search-clear:hover { color: #fff; }
+
+/* Broken source auto-check: one small line, no card, no button. */
+.lib-brokenline {
+  display: flex; flex-wrap: wrap; gap: 4px 14px;
+  align-items: center; font-size: 12.5px; color: var(--muted);
+  margin: 0 2px 12px;
+}
+.lib-brokenline b { color: inherit; font-weight: 700; }
+.lib-brokenline .lib-dot {
+  width: 7px; height: 7px; border-radius: 99px; flex: none;
+  background: var(--green, #2fd08c); display: inline-block;
+}
+.lib-brokenline .lib-dot.off { background: #6b6b76; }
+.lib-brokenline .lib-overdue { color: var(--red, #ff2d55); font-weight: 700; }
+
+/* Slim processing note (replaces the old tall banner). */
+.lib-procnote {
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  font-size: 12.5px; color: var(--muted); margin: 0 2px 12px;
+}
+.lib-procnote a { color: var(--blue, #4c8dff); font-weight: 700;
+  text-decoration: none; }
+
+/* Draft / Processing / Failed columns:
+   Title / Type / Stage / Progress / Worker / Last upload / Action */
+.lib-proc-head, .lib-proc-row {
+  display: grid; gap: 12px; align-items: center;
+}
+.lib-proc-head {
+  padding: 0 4px 9px; font-size: 11px; font-weight: 800;
+  letter-spacing: .09em; text-transform: uppercase; color: var(--faint);
+}
+.lib-proc-row { padding: 10px 4px; border-top: 1px solid var(--line); }
+.lib-proc-row:hover { background: rgba(255, 255, 255, .015); }
+.lib-proc-row > * { min-width: 0; }
+.lib-stage { display: flex; flex-direction: column; gap: 3px;
+  align-items: flex-start; }
+.lib-progress { display: flex; flex-direction: column; gap: 5px; }
+.lib-progress .jobbar { width: 100%; max-width: 170px; }
+.lib-progress-num { font-size: 12.5px; font-weight: 700;
+  font-variant-numeric: tabular-nums; }
+.lib-worker { font-size: 13px; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap; }
+.lib-lastup { font-size: 12.5px; color: var(--muted);
+  font-variant-numeric: tabular-nums; }
+.lib-lastup .lib-lastup-rel { display: block; color: var(--faint);
+  font-size: 11.5px; }
+.lib-actions { display: flex; gap: 6px; flex-wrap: wrap;
+  align-items: center; }
+@media (max-width: 900px) {
+  /* Stack: Title full row, then Stage/Progress, then the rest —
+     no column is dropped, nothing needs sideways scrolling. */
+  .lib-proc-head { display: none; }
+  .lib-proc-row {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    row-gap: 8px;
+  }
+  .lib-proc-row .lib-proc-title { grid-column: 1 / -1; }
+  .lib-proc-row .lib-proc-type { display: none; }
+  .lib-proc-row .lib-stage { grid-column: 1; }
+  .lib-proc-row .lib-progress { grid-column: 2; min-width: 120px; }
+  .lib-proc-row .lib-worker { grid-column: 1; }
+  .lib-proc-row .lib-lastup { grid-column: 2; text-align: right; }
+  .lib-proc-row .lib-actions { grid-column: 1 / -1; }
+}
+
+/* Logs popup: stage history + failure reason (Dhaka time).
+   The reason lives here, never as a note in the row. */
+.lib-logs-state { color: var(--muted); font-size: 13.5px;
+  display: flex; flex-direction: column; gap: 10px;
+  align-items: flex-start; }
+.lib-logs-state p { margin: 0; }
+.lib-logs { display: flex; flex-direction: column; }
+.lib-log { padding: 10px 2px; border-top: 1px solid var(--line); }
+.lib-log:first-child { border-top: 0; padding-top: 2px; }
+.lib-log-head { display: flex; gap: 8px; align-items: center;
+  flex-wrap: wrap; min-width: 0; }
+.lib-log-prog { font-size: 12.5px; font-weight: 700;
+  font-variant-numeric: tabular-nums; }
+.lib-log-worker { font-size: 12.5px; color: var(--muted);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lib-log-time { font-size: 12px; color: var(--faint);
+  font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lib-log-msg { margin: 6px 0 0; font-size: 13px; color: var(--muted);
+  overflow-wrap: anywhere; }
+.lib-log-error { margin: 6px 0 0; font-size: 13px;
+  color: var(--red, #ff2d55); overflow-wrap: anywhere; }
+
+/* Processing timeline: Pending → Fetching → Downloading →
+   Encoding → Ready (Failed marks the end red). Wraps on
+   mobile, never sideways-scrolls. */
+.lib-timeline {
+  display: flex; flex-wrap: wrap; gap: 4px 14px;
+  align-items: center; padding: 0 4px 10px 54px;
+  font-size: 11.5px; font-weight: 700; color: var(--faint);
+}
+.lib-tl-step { display: inline-flex; gap: 5px; align-items: center;
+  white-space: nowrap; }
+.lib-tl-step i {
+  width: 8px; height: 8px; border-radius: 99px; flex: none;
+  background: var(--line2, #3a3a42); display: inline-block;
+}
+.lib-tl-step.done { color: var(--muted); }
+.lib-tl-step.done i { background: var(--green, #2fd08c); }
+.lib-tl-step.now { color: var(--blue, #4c8dff); }
+.lib-tl-step.now i { background: var(--blue, #4c8dff); }
+.lib-tl-step.paused { color: var(--amber, #ffb020); }
+.lib-tl-step.paused i { background: var(--amber, #ffb020); }
+.lib-tl-step.failed { color: var(--red, #ff2d55); }
+.lib-tl-step.failed i { background: var(--red, #ff2d55); }
+.lib-tl-attempt { color: var(--amber, #ffb020); }
+@media (max-width: 760px) {
+  .lib-timeline { padding-left: 4px; gap: 4px 10px; }
+}
+
+/* Trash: select + Delete selected + Empty All Trash. */
+.lib-trashbar {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  margin-bottom: 12px;
+}
+.lib-check {
+  display: inline-flex; gap: 7px; align-items: center;
+  font-size: 13px; font-weight: 700; cursor: pointer;
+  min-height: 36px;
+}
+.lib-check input, .lib-trash-check {
+  width: 18px; height: 18px; flex: none; cursor: pointer;
+  accent-color: var(--blue, #4c8dff);
+}
+.lib-trash-title {
+  display: flex; gap: 10px; align-items: center; min-width: 0;
+}
+.lib-trash-title .tt { min-width: 0; }
+@media (max-width: 760px) {
+  .lib-trashbar .btn { min-height: 44px; }
+}

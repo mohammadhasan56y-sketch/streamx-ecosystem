@@ -1,0 +1,9 @@
+{
+  "name": "@streamx/worker",
+  "version": "1.0.35",
+  "private": true,
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js"
+  }
+}

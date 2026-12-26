@@ -1,0 +1,1975 @@
+/* StreamX public — PRODUCTION SUPPLEMENT ONLY.
+   The design itself is preview.css (locked preview <style>, verbatim, imported
+   first in layout.jsx). This file must never re-declare a preview selector with
+   different values. It only covers what the preview demo did not need:
+   real <img>/<video>/<iframe> media in preview art slots, semantic heading
+   levels (h1/h2 where the preview modal used h2/h3, same values), and the
+   few production-only states (loading, empty notifications, form error). */
+
+/* utilities (preview used var(--mut)/var(--dim) inline) */
+.mut{color:var(--mut)} .dim{color:var(--dim)}
+
+/* real poster/backdrop images fill the preview .art slots */
+.poster>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ep .thumb img,.notif-item .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cast .face img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.comment-form .face{background:var(--grad)}
+.poster-thumb{width:120px;aspect-ratio:2/3;border-radius:10px;object-fit:cover;float:right;margin:0 0 16px 20px}
+
+/* semantic headings, preview values (.detail-hero h2 / .detail-sec h3 / .plan-card h3) */
+.detail-hero h1{font-family:var(--font-archivo),Archivo,sans-serif;font-weight:900;font-size:clamp(32px,5vw,56px);letter-spacing:-1px;line-height:1;margin:0 0 18px;text-shadow:0 6px 30px rgba(0,0,0,.7)}
+@media(max-width:700px){.detail-hero-content h1{font-size:26px}}
+.detail-sec h2{font-size:20px;font-weight:800;margin:0 0 16px}
+.plan-card h2{margin:0 0 4px;font-size:21px;font-weight:900;font-family:var(--font-archivo),Archivo,sans-serif}
+.acct-card h2{margin:0 0 8px;font-size:18px;font-weight:800}
+.acct-inner>.acct-card{margin-bottom:16px}
+.acct-grid{margin-bottom:16px}
+
+/* catalog section bar (preview .page-tools + .toggle-wrap; gutter/heading added) */
+.catalog-bar{padding:10px var(--pad) 0}
+.catalog-bar h1{font-family:var(--font-archivo),Archivo,sans-serif;font-weight:800;font-size:clamp(26px,3.4vw,38px);margin:0;letter-spacing:-.8px}
+.toggle-wrap .off{color:var(--dim)}
+@media(max-width:820px){.catalog-bar{padding:10px 14px 0}}
+
+/* player: real embed/video fills the preview stage; honest message state */
+.player-stage iframe,.player-stage video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.player-msg{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;z-index:4}
+.player-msg .box{max-width:520px;color:var(--mut);line-height:1.65}
+.player-msg h2{color:#fff;font-family:var(--font-archivo),Archivo,sans-serif;margin:0 0 10px}
+
+/* production-only states */
+.loading{padding:80px 20px;text-align:center;color:var(--mut);font-weight:700}
+.notif-empty{padding:34px 22px;color:var(--mut);font-size:14px;text-align:center;line-height:1.6}
+.notif-item .udot{width:9px;height:9px;border-radius:50%;background:var(--brand);flex:none;margin-top:6px;box-shadow:0 0 0 4px rgba(255,45,85,.16)}
+.notif-item.read .udot{background:transparent;box-shadow:none}
+.notif-item .msg{font-size:14px;font-weight:700;line-height:1.4}
+.notif-item .age{color:var(--dim);font-size:12.5px;margin-top:3px}
+.form-error{color:#ff8ba0;font-size:13.5px;font-weight:700;line-height:1.5;margin:-4px 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.85)}
+.auth-points .tick{color:var(--green);flex:none}
+.legal-body{color:#dcdce2;line-height:1.75;font-size:15.5px}
+.legal-body h2{color:#fff;font-size:20px;margin:30px 0 10px}
+.legal-body p{margin:0 0 14px}
+
+/* preview used <button> for nav/logo/menu/footer/legal; production uses
+   real <a> (SEO). Mirror the preview's FINAL button rules exactly for
+   those anchors — preview.css styles e.g. `.nav-links button`,
+   `#bottomNav button` and `.footer-col button`, none of which match an
+   anchor, so without this mirror the nav pills, bottom nav and footer
+   links render unstyled/run-together. Values are the last cascade
+   layer of preview.css, not the first definition. */
+a.logo{text-decoration:none}
+.nav-links a{font-size:15px;font-weight:600;color:#e5e5e5;padding:10px 18px;border-radius:14px;background:rgba(8,8,11,.66);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);box-shadow:0 10px 30px rgba(0,0,0,.32);text-decoration:none;transition:background .2s,color .2s,transform .2s,border-radius .28s,border-color .2s}
+.nav-links a:hover{color:#fff;background:rgba(28,28,34,.9);border-color:rgba(255,255,255,.34);border-radius:99px;transform:translateY(-1px)}
+.nav-links a.active{background:rgba(255,255,255,.92);color:#0a0a0c;border-color:transparent;border-radius:99px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+a.btn,a.signin-btn,a.nav-icon,a.menu-item,a.close-x,a.see,a.more-card,.footer-tg{text-decoration:none}
+a.menu-item{color:inherit}
+a.more-card{display:block;color:inherit}
+.footer-col a{display:flex;align-items:center;min-height:36px;color:var(--mut);padding:6px 0;font-size:14px;text-align:left;text-decoration:none;transition:color .15s,transform .15s}
+.footer-col a:hover{color:#fff;transform:translateX(3px)}
+.legal-switch a{padding:9px 15px;border-radius:99px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:var(--mut);font-weight:800;font-size:13.5px;text-decoration:none;transition:.2s}
+.legal-switch a:hover{color:#fff;border-color:rgba(255,255,255,.45)}
+.legal-switch a.on{background:#fff;color:#000;border-color:#fff}
+@media(max-width:820px){
+  #bottomNav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:700;color:var(--mut);padding:6px 0 2px;background:rgba(10,10,13,.86);border:1px solid rgba(255,255,255,.14);border-radius:16px;backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);box-shadow:0 14px 34px rgba(0,0,0,.5);text-decoration:none;transition:border-radius .25s,background .2s}
+  #bottomNav a.active{background:rgba(255,255,255,.94);color:#0a0a0c;border-radius:99px}
+  #bottomNav a.active svg{color:var(--brand)}
+}
+
+/* hero: inactive slides must not intercept clicks/focus or show
+   through during rotation (visibility flips after the fade) */
+.hero-slide{visibility:hidden;transition:opacity .9s ease,visibility 0s linear .9s}
+.hero-slide.on{visibility:visible;transition:opacity .9s ease}
+
+/* card hover overlay: genre line under the meta line (preview text) */
+.p-hover .m-genres{margin-top:5px;color:#c9c9d1;font-weight:600}
+
+/* skeleton loading — preview shapes, neutral shimmer, never a
+   coloured banner while data loads */
+.skl{background:linear-gradient(100deg,rgba(255,255,255,.06) 40%,rgba(255,255,255,.13) 50%,rgba(255,255,255,.06) 60%);background-size:200% 100%;animation:sklShimmer 1.4s ease-in-out infinite;border-radius:8px}
+@keyframes sklShimmer{from{background-position:120% 0}to{background-position:-80% 0}}
+@media(prefers-reduced-motion:reduce){.skl{animation:none}}
+.skl-hero{background:#101014}
+.skl-kicker{width:180px;height:14px;margin-bottom:16px;border-radius:99px}
+.skl-title{width:min(480px,80%);height:52px;margin-bottom:18px;border-radius:12px}
+.skl-syn{width:min(420px,75%);height:18px;margin-bottom:26px;border-radius:99px}
+.skl-actions{display:flex;gap:12px}
+.skl-btn{width:128px;height:48px;border-radius:8px}
+.skl-btn-wide{width:168px}
+.skl-rowhead{width:220px;height:20px;border-radius:99px}
+.skl-track{display:flex;gap:9px;overflow:hidden;padding:6px var(--pad) 10px}
+.skl-card{flex:none;width:clamp(140px,13vw,188px)}
+.skl-card-grid{width:auto}
+.skl-poster{aspect-ratio:2/3;border-radius:10px}
+.skl-line{height:13px;margin-top:10px;border-radius:99px}
+.skl-line-wide{width:70%}
+.skl-line-short{width:45%}
+.detail-body .skl-line{margin-top:14px}
+@media(max-width:900px){
+  .skl-card{width:112px}
+  .skl-track{padding:4px 14px 8px}
+  .skl-title{height:38px}
+}
+/* catalog heading must clear the fixed nav when no hero renders (empty catalog) */
+.catalog-bar{padding-top:104px}
+.hero-zone ~ .catalog-bar{padding-top:10px}
+@media(max-width:820px){.catalog-bar{padding-top:84px}.hero-zone ~ .catalog-bar{padding-top:10px}}
+
+
+/* trailer embed (detail) */
+.trailer-frame{position:relative;aspect-ratio:16/9;max-width:860px;border-radius:12px;overflow:hidden;background:#000}
+.trailer-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* announcement strip present: rows must not overlap it on mobile
+   (the -52px overlap is for the hero base only) */
+@media(max-width:900px){.announce ~ .rows{margin-top:6px}}
+/* detail close X sits inside the detail card (preview), and cast
+   photos cover their initials circle */
+.detail{position:relative}
+.cast .face{position:relative;overflow:hidden}
+.cast .face img{position:absolute;inset:0}
+/* legal/help inside the shell: clear the fixed nav */
+main .legal-wrap{padding:104px 20px 70px;margin-top:0}
+@media(max-width:820px){main .legal-wrap{padding:84px 14px 56px}}
+
+/* ---- v1.0.8 live-audit fixes (preview parity) ---- */
+/* Hero buttons never wrap: More Info stays one line, preview size. */
+.hero-actions .btn{white-space:nowrap;flex:none}
+.hero-actions{flex-wrap:wrap}
+/* Card hover overlay must be fully visible, never cut: the four
+   action buttons shrink with the card instead of overflowing the
+   poster, and the row track leaves room for the hover lift. */
+.poster .p-hover{padding:10px}
+.p-hover .acts{gap:6px}
+.p-hover .acts .icon-btn{width:clamp(26px,2.4vw,34px);height:clamp(26px,2.4vw,34px);flex:none}
+.p-hover .m{flex-wrap:wrap;row-gap:4px}
+.card:focus-within .p-hover{opacity:1}
+.row-track{padding-top:16px;padding-bottom:16px}
+/* Detail popup: close cross sits clearly inside the card corner. */
+.detail{position:relative}
+.detail .close-x{z-index:20;background:rgba(16,16,20,.88);border:1px solid rgba(255,255,255,.22);box-shadow:0 6px 22px rgba(0,0,0,.55)}
+.detail .close-x:hover{background:#232329}
+/* Reserved leaderboard space while viewer/ads load (no layout jump);
+   removed entirely once ads are known off or viewer is premium. */
+.leaderboard-ad.ad-reserve{border-color:rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
+/* Skeleton pieces inside the instantly-opened detail popup. */
+.skel{background:rgba(255,255,255,.07);animation:sklPulse 1.4s ease-in-out infinite}
+.skel-line{display:block;width:64px;height:12px;border-radius:6px;background:rgba(255,255,255,.07);animation:sklPulse 1.4s ease-in-out infinite}
+@keyframes sklPulse{0%,100%{opacity:.55}50%{opacity:1}}
+/* Search overlay close cross (preview #searchView). */
+#searchView .search-close{position:fixed;top:18px;right:18px;z-index:5;background:rgba(20,20,24,.9);border:1px solid rgba(255,255,255,.18)}
+/* Hover actions always fit the card width (mobile 112px cards too):
+   buttons share the row instead of overflowing/cutting. */
+.p-hover .acts .icon-btn{flex:1 1 0;min-width:0;max-width:34px;width:auto;height:auto;aspect-ratio:1}
+
+/* ---- v1.0.9 owner findings (public) ----
+   Owner-directed fixes on top of the locked preview: session
+   no-flicker, card single title, nav scrim on scroll, detail
+   popup over dim/blur site, account/profile/playback, brand,
+   smooth motion. Preview values otherwise unchanged. */
+
+/* brand logo: real mark + Wordmark A, one line, never underlined */
+.sx-logo{display:inline-flex;align-items:center;gap:8px;line-height:1}
+a.logo-link{text-decoration:none;display:inline-flex;align-items:center;flex:none}
+#topNav .sx-logo .logo{font-size:25px}
+.footer-brand .sx-logo .logo{font-size:23px}
+.auth-logo .logo{font-size:30px}
+@media(max-width:820px){#topNav .sx-logo .logo{font-size:20px}}
+@media(max-width:430px){#topNav .sx-logo .logo{font-size:18px}}
+
+/* session restore: neutral avatar skeleton while unknown — never
+   a Sign In flash for a signed-in member */
+.nav-ava.ava-skel{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);animation:sklPulse 1.2s ease-in-out infinite}
+html[data-sx-auth="in"] .signin-btn{display:none}
+.auth-checking{display:grid;place-items:center;gap:14px;text-align:center;color:#e2e2e6;font-weight:700;padding:48px 20px}
+.auth-spinner{width:38px;height:38px;border-radius:50%;border:3px solid rgba(255,255,255,.22);border-top-color:var(--brand);animation:sxSpin .8s linear infinite}
+@keyframes sxSpin{to{transform:rotate(360deg)}}
+
+/* transparent nav over hero; soft scrim fades in on scroll so
+   hero/cards never collide with the pills (no solid bar) */
+#topNav::before{content:"";position:absolute;left:0;right:0;top:-14px;height:104px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .35s ease;background:linear-gradient(180deg,rgba(6,6,7,.88),rgba(6,6,7,.55) 55%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+#topNav.solid::before{opacity:1}
+#topNav>*{position:relative}
+
+/* age badge clear of the avatar/nav and hero dots */
+.hero-age{bottom:104px;right:0;padding-right:44px;z-index:2}
+@media(max-width:820px){.hero-age{display:none}}
+
+/* card: title once (under poster), no underline / coloured line */
+a.card{text-decoration:none;color:inherit}
+.card-meta .t{text-decoration:none}
+.poster .p-hover .m{min-height:18px;align-items:center}
+
+/* detail popup over the site: dim + blur, smooth scale/fade */
+.overlay-pop,.detail-overlay{background:rgba(0,0,0,.62);backdrop-filter:blur(14px) saturate(130%);-webkit-backdrop-filter:blur(14px) saturate(130%);animation:sxFadeIn .28s ease both}
+.overlay-pop.closing,.detail-overlay.closing{animation:sxFadeOut .23s ease both}
+.detail-overlay .detail{animation:sxPopIn .38s cubic-bezier(.2,.9,.3,1) both;transform-origin:50% 12%}
+.detail-overlay.closing .detail{animation:sxPopOut .23s ease both}
+.overlay-pop .modal-card{animation:sxPopIn .32s cubic-bezier(.2,.9,.3,1) both}
+.overlay-pop.closing .modal-card{animation:sxPopOut .21s ease both}
+.modal-card.modal-wide{width:min(860px,calc(100vw - 32px))}
+.detail-backdrop{position:fixed;inset:0;z-index:0;overflow:hidden}
+.detail-overlay .detail{position:relative;z-index:1}
+.detail-backdrop img{width:100%;height:100%;object-fit:cover;filter:blur(28px) brightness(.45) saturate(1.15);transform:scale(1.12)}
+@keyframes sxFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes sxFadeOut{from{opacity:1}to{opacity:0}}
+@keyframes sxPopIn{from{opacity:0;transform:translateY(26px) scale(.965)}to{opacity:1;transform:none}}
+@keyframes sxPopOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(18px) scale(.97)}}
+
+/* account: names wrap in full, never truncated */
+.acct-name{overflow-wrap:anywhere;word-break:break-word;white-space:normal}
+.profile span.acct-name{white-space:normal}
+.profile .ava.add-ava{width:100%;aspect-ratio:1;border-radius:14px;display:grid;place-items:center;font-size:52px;font-weight:300;color:var(--mut);border:2px dashed rgba(255,255,255,.32);background:transparent;cursor:pointer;transition:.2s}
+.profile .ava.add-ava:hover{border-color:#fff;color:#fff;transform:translateY(-3px)}
+.acct-mini-btn{margin-top:8px;padding:7px 14px;font-size:12.5px;text-decoration:none}
+.acct-page .set-row select{flex:none}
+.acct-page .switch[disabled]{opacity:.4;cursor:not-allowed}
+.acct-menu-item{text-decoration:none}
+.pin-pad button{transition:transform .15s,background .15s,border-color .15s}
+.pin-pad button:active{transform:scale(.93)}
+
+/* smooth everywhere: page fade, hover lifts, press feedback */
+/* Fade the in-flow page only — animating `main` itself made it
+   a stacking context and trapped fixed overlays under the footer. */
+main>*:not(#searchView):not(.overlay){animation:sxPageIn .3s ease backwards}
+@keyframes sxPageIn{from{opacity:0}to{opacity:1}}
+.btn:active,.icon-btn:active,.nav-icon:active,.acct-menu-item:active{transform:scale(.97)}
+.card .poster{will-change:transform}
+.row-arrow{transition:opacity .25s,background .25s}
+.skip-intro-btn{position:absolute;right:28px;bottom:96px;z-index:6}
+@media(prefers-reduced-motion:reduce){
+  main>*,.overlay-pop,.detail-overlay,.detail-overlay .detail,.overlay-pop .modal-card{animation:none}
+  .auth-spinner{animation:none}
+}
+
+/* ---- v1.0.10 owner findings (public) ---- */
+/* Comment avatars clipped: preview.css sizes .comment .face (40px)
+   but never .comment-form .face, so the form avatar collapsed to
+   the letter's width and stretched to the textarea height; the
+   list avatar had no background at all (white initial on black).
+   Both are the preview's 40x40 circle now, never squeezed. */
+.comment-form .face,.comment .face{width:40px;height:40px;flex:none;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:var(--grad);color:#fff;font-family:var(--font-archivo),Archivo,sans-serif;font-weight:800;font-size:16px;line-height:1}
+.comment-form{align-items:flex-start}
+.comment-form textarea{min-width:0}
+
+/* ---- v1.0.11 owner findings (public) ---- */
+/* Footer-on-top (search icon / title reload): `main` carried a
+   page-fade animation with fill both, which keeps main in its
+   own stacking context — the fixed search/detail overlays inside
+   it (z 280/300) then painted UNDER the footer shell that follows
+   main in the DOM, so the footer sat on top and search looked
+   invisible. The fade now runs on the page content only via a
+   short backwards fill, main reserves a full viewport (overlay
+   routes have no in-flow height, so the footer started at the
+   very top), and the stacking order is explicit:
+   footer 0 < rows < nav 200 < detail/request overlay 300
+   < panels 320 < search 400 < player 500 < toast 600. */
+main{min-height:100dvh}
+.site-footer{position:relative;z-index:0}
+#searchView{z-index:400}
+#searchView .search-close{z-index:5}
+body:has(#searchView){overflow:hidden}
+body:has(#searchView) #bottomNav,body:has(#searchView) #topNav{visibility:hidden}
+/* Footer blurb truncated at "compute": grid children could not
+   shrink below their content, so the brand column pushed the
+   last word under the shell's overflow edge. Children shrink,
+   the blurb wraps in full — preview text, whole. */
+.footer-top>*{min-width:0}
+.footer-brand p{overflow-wrap:break-word;hyphens:none}
+.footer-col a,.footer-col button{overflow-wrap:anywhere}
+/* Brand: wordmark only — no S/AS mark beside STREAMX anywhere
+   (favicon tab icon excepted). Poster/player WATERMARK is the
+   one exception, restored owner v1.0.14 (see end of file);
+   wall/share/hero-kicker marks stay off. */
+.wp-sx,.share-sx,.hero-kicker .sx-mark{display:none!important}
+/* Request Title: TMDB/catalog suggestion list + poster/banner
+   preview inside the preview req-card. */
+.req-suggest{position:relative}
+.req-suggest-list{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:6;background:#17171d;border:1px solid rgba(255,255,255,.16);border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.7);overflow:hidden;max-height:300px;overflow-y:auto}
+.req-suggest-item{display:flex;gap:12px;align-items:center;width:100%;padding:9px 12px;text-align:left;color:#fff;background:none;border:0;cursor:pointer}
+.req-suggest-item:hover,.req-suggest-item:focus-visible{background:rgba(255,255,255,.07)}
+.req-suggest-item img{width:38px;height:57px;object-fit:cover;border-radius:6px;flex:none;background:#22222a}
+.req-suggest-item .rs-meta{min-width:0}
+.req-suggest-item b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.req-suggest-item span{color:var(--mut);font-size:12.5px;font-weight:700}
+.req-preview{position:relative;border-radius:14px;overflow:hidden;margin:0 0 16px;border:1px solid rgba(255,255,255,.14);background:#101014}
+.req-preview .rp-banner{width:100%;aspect-ratio:16/7;object-fit:cover;display:block}
+.req-preview .rp-row{display:flex;gap:14px;align-items:center;padding:12px 14px}
+.req-preview .rp-poster{width:52px;height:78px;object-fit:cover;border-radius:8px;flex:none;background:#22222a}
+.req-preview b{font-size:16px}
+.req-preview .rp-sub{color:var(--mut);font-size:13px;font-weight:700;margin-top:3px}
+.req-preview .rp-clear{margin-left:auto;flex:none}
+/* Comment held for review: persistent inline notice (a toast
+   alone was easy to miss inside the detail popup). */
+.comment-review-note{border:1px solid rgba(255,201,92,.45);background:rgba(255,201,92,.1);color:#ffe1a1;border-radius:12px;padding:12px 14px;font-size:14px;font-weight:700;line-height:1.55;margin:0 0 16px}
+.comment .pending{color:#ffc95c;font-size:12.5px;font-weight:800;margin-top:5px}
+/* 404: preview empty-state inside the real shell. */
+.notfound{padding:150px var(--pad) 80px;text-align:center;min-height:70dvh}
+.notfound .nf-code{font-family:var(--font-archivo),Archivo,sans-serif;font-weight:900;font-size:clamp(72px,14vw,150px);line-height:.95;letter-spacing:-3px;background:var(--brand-grad,var(--grad));-webkit-background-clip:text;background-clip:text;color:transparent}
+.notfound h1{font-family:var(--font-archivo),Archivo,sans-serif;font-size:clamp(26px,4vw,38px);font-weight:800;margin:14px 0 10px}
+.notfound p{color:var(--mut);max-width:520px;margin:0 auto 26px;line-height:1.65}
+.notfound .row-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+@media(max-width:820px){.notfound{padding:120px 18px 64px}}
+.notfound .sx-logo .logo{font-size:30px}
+
+/* ---- v1.0.12 owner findings (public) ---- */
+/* Player top bar: the back arrow is a flex item with default
+   shrink, so a long title squeezed it and the arrow glyph
+   overlapped the title text. Arrow never shrinks, the title
+   block takes the remaining space and ellipsises on one line. */
+.player-top .p-btn{flex:none}
+.player-top .player-title{flex:1 1 auto;min-width:0}
+.player-top .player-title h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-top .player-title span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Premium badge: a premium member must read as Premium at a
+   glance on Home (preview gold #ffc95c + crown). Gold pill in
+   the top nav beside the avatar, same badge in the account
+   menu; free/guest viewers never see it. */
+.premium-badge{display:inline-flex;align-items:center;gap:6px;flex:none;height:38px;padding:0 14px;border-radius:99px;background:linear-gradient(145deg,rgba(255,201,92,.24),rgba(255,149,0,.16));border:1px solid rgba(255,201,92,.75);color:#ffc95c;font-size:12px;font-weight:900;letter-spacing:.1em;text-decoration:none;box-shadow:0 8px 24px rgba(255,170,0,.22);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%)}
+.premium-badge:hover{background:linear-gradient(145deg,rgba(255,201,92,.36),rgba(255,149,0,.24));color:#ffd98a}
+.premium-badge-sm{height:26px;padding:0 10px;font-size:11px;margin-top:6px}
+@media(max-width:820px){.premium-badge{height:38px;padding:0 11px;font-size:11px}}
+@media(max-width:430px){.premium-badge{height:34px;padding:0 9px;gap:4px;font-size:10px;letter-spacing:.06em}}
+
+/* ---- v1.0.13 mobile responsive audit (public) ----
+   Preview values unchanged; these only stop breakage the preview
+   demo never hit (real premium badge in the nav, 320px phones,
+   long detail titles, search close cross over the search box). */
+/* Account grid: minmax(300px,1fr) forced a 300px track, wider
+   than a 320px phone's content box — cards clipped off-screen. */
+.acct-grid{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.earn-grid{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
+/* Search: the fixed close cross (top 18, 40px) sat over the
+   search box's top-right corner once the box went full width.
+   The box starts below the cross on narrow screens. */
+@media(max-width:920px){.search-box{margin-top:56px}}
+/* Detail hero on phones: 16/9 at 360px is ~202px tall, but a
+   two-line title + wrapped action rows need more — the content
+   grew up over the close cross. Taller hero, same preview look. */
+@media(max-width:700px){.detail-hero{min-height:320px}}
+/* Top nav with the Premium badge (v1.0.12 addition, not in the
+   preview): logo + search + requests + Telegram + bell + badge
+   + avatar overflowed/clipped on phones. With the badge up,
+   Telegram (still in the footer) steps aside on small screens
+   and the avatar/badge compact; My Requests steps aside only
+   on the narrowest phones (still in the account menu/footer).
+   Guest/free nav is untouched. */
+@media(max-width:560px){
+  #topNav:has(.premium-badge) .nav-icon.tg{display:none}
+  #topNav:has(.premium-badge) .nav-ava{width:36px;height:36px}
+  .premium-badge{height:34px;padding:0 9px;gap:4px;font-size:10px;letter-spacing:.06em}
+}
+@media(max-width:430px){
+  #topNav:has(.premium-badge) .logo{font-size:17px}
+  #topNav:has(.premium-badge) .nav-icon{width:34px;height:34px}
+  #topNav:has(.premium-badge) .nav-req{width:32px;height:32px}
+  #topNav:has(.premium-badge) .nav-ava{width:34px;height:34px}
+}
+@media(max-width:360px){
+  #topNav:has(.premium-badge) .nav-req{display:none}
+}
+/* Comment form on small phones: avatar + textarea + Post squeezed
+   the textarea to a sliver; Post drops under it, full row. */
+@media(max-width:480px){
+  .comment-form{flex-wrap:wrap}
+  .comment-form textarea{flex:1 1 calc(100% - 52px)}
+  .comment-form .btn{margin-left:52px}
+}
+
+/* ---- v1.0.14 owner findings (public): mobile nav, watermark,
+   login poster wall brightness ---- */
+
+/* Watermark B restored (owner): S-mark ONLY on poster top-right
+   (20px) and player top-right (27px) — preview
+   geometry, aspect-ratio 1, flex none, never squeezed/clipped.
+   Genre sits top-LEFT with max-width clear of the mark, badge
+   top-left below it: the mark never covers either. No mark
+   beside the STREAMX wordmark (rule near v1.0.11 above). */
+.poster .p-sx{position:absolute;top:8px;right:8px;z-index:3;display:block;width:20px;height:20px;aspect-ratio:1;flex:none;pointer-events:none;line-height:0}
+.poster .p-sx .sx-mark{width:20px;height:20px;aspect-ratio:1;flex:none;opacity:.92;filter:drop-shadow(0 2px 6px rgba(0,0,0,.65))}
+.poster .p-genre{max-width:calc(100% - 40px)}
+.player-watermark{position:absolute;top:78px;right:max(clamp(16px,3.5vw,44px),env(safe-area-inset-right,0px));z-index:4;display:block;width:27px;height:27px;aspect-ratio:1;flex:none;pointer-events:none;line-height:0}
+.player-watermark .sx-mark{width:27px;height:27px;aspect-ratio:1;flex:none;opacity:.92;filter:drop-shadow(0 2px 6px rgba(0,0,0,.65))}
+
+/* Mobile navigation never breaks (owner): top nav keeps EVERY
+   item — logo, search, My Requests, Telegram, bell, Sign In or
+   avatar, Premium badge — on ONE line at 320/360/390px. Nothing
+   is hidden to make it fit (v1.0.13 hid Telegram/My Requests
+   for premium members; restored here); instead the cluster
+   compacts in tiers below the widths where preview geometry
+   stops fitting. Preview sizes stand wherever they fit.
+   Bottom nav: 5 pills, label always one line, safe-area. */
+@media(max-width:820px){
+  #topNav{flex-wrap:nowrap;box-sizing:border-box;max-width:100vw;top:calc(10px + env(safe-area-inset-top,0px))}
+  #topNav .logo-link,#topNav .nav-right{flex:none;min-width:0}
+  #topNav .nav-right{flex-wrap:nowrap}
+  #topNav .nav-icon,#topNav .nav-req,#topNav .nav-ava,#topNav .premium-badge{flex:none}
+  #topNav .logo,#topNav .signin-btn,#topNav .premium-badge{white-space:nowrap}
+  #topNav .signin-btn{flex:none}
+  #bottomNav{flex-wrap:nowrap;box-sizing:border-box;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + var(--bottombar))}
+  #bottomNav a{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;padding-left:2px;padding-right:2px}
+  #bottomNav a svg{flex:none}
+}
+/* guest/free cluster compacts only where preview stops fitting */
+@media(max-width:380px){
+  #topNav{padding:0 10px;gap:6px}
+  #topNav .logo{font-size:17px}
+  .nav-right{gap:4px}
+  #topNav .nav-icon{width:34px;height:34px}
+  #topNav .nav-icon.tg{width:32px;height:32px}
+  #topNav .nav-req{width:32px;height:32px}
+  #topNav .nav-ava{width:36px;height:36px}
+  #topNav .signin-btn{padding:8px 11px;font-size:12.5px}
+}
+@media(max-width:340px){
+  #topNav{padding:0 8px;gap:5px}
+  #topNav .logo{font-size:16px}
+  .nav-right{gap:3px}
+  #topNav .nav-icon{width:32px;height:32px}
+  #topNav .nav-icon.tg{width:30px;height:30px}
+  #topNav .nav-req{width:30px;height:30px}
+  #topNav .nav-ava{width:34px;height:34px}
+  #topNav .signin-btn{padding:7px 10px;font-size:12px}
+}
+/* premium cluster (badge is the extra item): Telegram and My
+   Requests stay visible at every width, sizes step down */
+@media(max-width:480px){
+  #topNav:has(.premium-badge){gap:8px}
+  #topNav:has(.premium-badge) .logo{font-size:18px}
+  #topNav:has(.premium-badge) .nav-right{gap:5px}
+  #topNav:has(.premium-badge) .nav-icon{width:36px;height:36px}
+  #topNav:has(.premium-badge) .nav-icon.tg{display:grid;width:34px;height:34px}
+  #topNav:has(.premium-badge) .nav-req{display:inline-flex;width:34px;height:34px}
+  #topNav:has(.premium-badge) .nav-ava{width:36px;height:36px}
+  #topNav:has(.premium-badge) .premium-badge{height:34px;padding:0 10px;gap:4px;font-size:10px;letter-spacing:.06em}
+}
+@media(max-width:430px){
+  #topNav:has(.premium-badge){padding:0 10px;gap:6px}
+  #topNav:has(.premium-badge) .logo{font-size:17px}
+  #topNav:has(.premium-badge) .nav-right{gap:4px}
+  #topNav:has(.premium-badge) .nav-icon{width:34px;height:34px}
+  #topNav:has(.premium-badge) .nav-icon.tg{width:32px;height:32px}
+  #topNav:has(.premium-badge) .nav-req{width:32px;height:32px}
+  #topNav:has(.premium-badge) .nav-ava{width:34px;height:34px}
+  #topNav:has(.premium-badge) .premium-badge{padding:0 8px;font-size:9.5px}
+}
+@media(max-width:390px){
+  #topNav:has(.premium-badge){padding:0 8px;gap:5px}
+  #topNav:has(.premium-badge) .logo{font-size:16px}
+  #topNav:has(.premium-badge) .nav-right{gap:3px}
+  #topNav:has(.premium-badge) .nav-icon{width:32px;height:32px}
+  #topNav:has(.premium-badge) .nav-icon.tg{width:30px;height:30px}
+  #topNav:has(.premium-badge) .nav-req{width:30px;height:30px}
+  #topNav:has(.premium-badge) .nav-ava{width:32px;height:32px}
+  #topNav:has(.premium-badge) .premium-badge{height:32px;padding:0 7px;font-size:9px}
+}
+@media(max-width:360px){
+  #topNav:has(.premium-badge){gap:4px}
+  #topNav:has(.premium-badge) .logo{font-size:15px}
+  #topNav:has(.premium-badge) .nav-icon{width:30px;height:30px}
+  #topNav:has(.premium-badge) .nav-icon.tg{width:28px;height:28px}
+  #topNav:has(.premium-badge) .nav-req{display:inline-flex;width:28px;height:28px}
+  #topNav:has(.premium-badge) .nav-ava{width:30px;height:30px}
+  #topNav:has(.premium-badge) .premium-badge{height:30px;padding:0 6px;font-size:8.5px;letter-spacing:.04em}
+}
+@media(max-width:340px){
+  #topNav:has(.premium-badge){padding:0 6px;gap:4px}
+  #topNav:has(.premium-badge) .logo{font-size:14px}
+  #topNav:has(.premium-badge) .nav-right{gap:2px}
+  #topNav:has(.premium-badge) .nav-icon{width:28px;height:28px}
+  #topNav:has(.premium-badge) .nav-icon.tg{width:27px;height:27px}
+  #topNav:has(.premium-badge) .nav-req{width:27px;height:27px}
+  #topNav:has(.premium-badge) .nav-ava{width:28px;height:28px}
+  #topNav:has(.premium-badge) .premium-badge{height:28px;padding:0 5px;gap:3px;font-size:8px;letter-spacing:.03em}
+  #topNav:has(.premium-badge) .premium-badge svg{width:13px;height:13px;flex:none}
+}
+/* bottom nav labels: Animation/My List stay one line, unclipped */
+@media(max-width:360px){
+  #bottomNav{gap:5px}
+  #bottomNav a{font-size:9.5px}
+}
+@media(max-width:340px){
+  #bottomNav{gap:4px;left:max(8px,env(safe-area-inset-left,0px));right:max(8px,env(safe-area-inset-right,0px))}
+  #bottomNav a{font-size:9px}
+  #bottomNav a svg{width:20px;height:20px}
+}
+
+/* Login background lit up (owner): real posters at full
+   brightness, shade alpha cut so every wall card reads, while
+   brand/form text keeps its shadow and inputs stay dark. */
+.poster-wall{filter:brightness(1) saturate(1.08)}
+.wall-poster .wp-img{display:block}
+.wall-poster::after{background:linear-gradient(180deg,rgba(0,0,0,.08),transparent 34%,transparent 62%,rgba(0,0,0,.45))}
+.login-shade{background:radial-gradient(58% 76% at 72% 46%,rgba(5,5,7,.78),rgba(5,5,7,.48) 58%,rgba(5,5,7,.10) 86%),radial-gradient(52% 70% at 24% 44%,rgba(5,5,7,.76),rgba(5,5,7,.44) 60%,rgba(5,5,7,.08) 88%),linear-gradient(180deg,rgba(6,6,7,.62),rgba(6,6,7,.16) 22%,rgba(6,6,7,.16) 64%,rgba(6,6,7,.88))}
+#loginView .field input{background:rgba(8,8,11,.90)}
+#loginView .auth-tabs{background:rgba(9,9,12,.72)}
+#loginView .social button,#loginView .guest-btn{background:rgba(8,8,11,.82)}
+.auth-brand-in h2,.auth-card h1{text-shadow:0 4px 22px rgba(0,0,0,.95)}
+.auth-brand-in p,.auth-points li,.auth-card .sub,#loginView .login-note,.login-legal-text{text-shadow:0 2px 14px rgba(0,0,0,.95)}
+@media(max-width:900px){
+  .poster-wall{filter:brightness(1) saturate(1.05)}
+  .login-shade{background:linear-gradient(180deg,rgba(6,6,7,.72),rgba(6,6,7,.52) 30%,rgba(6,6,7,.58) 62%,rgba(6,6,7,.90))}
+}
+
+/* ---- v1.0.15 owner findings (public) ---- */
+/* No Premium pill in the top nav (desktop/mobile): the round
+   profile avatar carries the plan — gold ring = Premium,
+   silver/normal ring = Free. Ring sits outside the photo/initial
+   so it reads at a glance in both nav sizes. */
+#topNav .nav-ava.ava-premium{border:2px solid #ffc95c;box-shadow:0 0 0 2px rgba(255,201,92,.35),0 0 16px rgba(255,170,0,.45)}
+#topNav .nav-ava.ava-free{border:2px solid rgba(192,198,210,.8);box-shadow:0 0 0 2px rgba(192,198,210,.18),0 10px 30px rgba(0,0,0,.32)}
+/* Announcement slide স্থির: the strip reserves the preview slide
+   height from first paint, so rotation/dismiss never moves the
+   rows below; slides cross-fade in place (preview geometry). */
+.announce .ann-stack{min-height:86px}
+@media(max-width:820px){.announce .ann-stack{min-height:104px}}
+/* Entry ad popup: locked cross during the 5s countdown. */
+.popup-card .x[disabled]{opacity:.35;cursor:not-allowed}
+/* Profiles gate limit line (preview §5.5). */
+.profile-limit{font-size:14px;color:var(--mut)}
+/* Player: embed frame clips its iframe; bottom chrome clears
+   the home indicator; seek knob visible while dragging. */
+.embed-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.player-bottom{padding-bottom:calc(16px + var(--bottombar) + env(safe-area-inset-bottom,0px))}
+.seek:active .knob{transform:translate(-50%,-50%) scale(1)}
+.player-stage.controls-hidden{cursor:none}
+/* Skeleton shapes per page layout (owner: skeleton layout মতো
+   প্রতি page) — neutral shimmer in the real page geometry. */
+.skl-ott-tile{flex-basis:238px;min-height:132px;border-radius:16px;flex:none}
+@media(max-width:620px){.skl-ott-tile{flex-basis:196px;min-height:118px}}
+.skl-filters{max-width:1060px;margin:20px auto 22px;display:grid;gap:11px}
+.skl-filter-row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.skl-filter-label{width:92px;height:14px;border-radius:99px;flex:none}
+.skl-chip{width:84px;height:36px;border-radius:99px;flex:none}
+.skl-acct-head{height:96px;border-radius:18px;margin-bottom:16px}
+.skl-acct-card{border-radius:18px;padding:20px;margin-bottom:16px;background:rgba(255,255,255,.04);animation:none}
+.skl-acct-card .skl-line{margin-top:12px}
+.skl-plan-card{border-radius:18px;padding:24px;background:rgba(255,255,255,.04);animation:none;min-height:320px}
+.skl-plan-card .skl-line{margin-top:14px}
+.skl-btn-full{width:100%;margin-top:22px}
+.skl-profiles-title{width:min(380px,80%);height:44px;margin:0 auto 14px;border-radius:12px}
+.skl-profiles-sub{width:min(520px,90%);height:16px;margin:0 auto 38px;border-radius:99px}
+.skl-profile-ava{width:100%;aspect-ratio:1;border-radius:14px}
+.skl-legal-sec{margin-bottom:30px}
+.skl-legal-sec .skl-line{margin-top:12px}
+.skl-row-item{display:flex;gap:14px;align-items:center;padding:14px 0;border-top:1px solid rgba(255,255,255,.06)}
+.skl-row-thumb{width:74px;aspect-ratio:16/9;border-radius:7px;flex:none}
+.skl-row-item .skl-line{margin-top:8px}
+.skl-cast-face{width:72px;height:72px;border-radius:50%;margin:0 auto 8px}
+
+/* ---- Portrait poster cards everywhere (owner v1.0.30):
+   the Netflix landscape row card + hover-expand is removed;
+   PC rows/grids use the same tall 2:3 poster as mobile. ---- */
+
+/* Watermark B restore (owner v1.0.14) was losing to preview.css
+   display:none!important — the S-mark on posters shows again. */
+.poster .p-sx{display:block!important}
+
+/* No title inside the artwork: the name sits under the poster
+   on every screen (Card no longer emits .p-title). */
+.poster .shade{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,6,7,.28),transparent 34%,transparent 52%,rgba(6,6,7,.78))}
+
+/* Explore All link: always discoverable, brighter on row hover. */
+.row-head .see{opacity:.85;transform:none}
+.row:hover .row-head .see,.row-head .see:focus-visible{opacity:1}
+
+
+/* Explore All / genre page */
+.row-back{display:inline-block;color:var(--mut);font-weight:800;
+  font-size:14px;text-decoration:none;padding:6px 2px;margin-bottom:8px}
+.row-back:hover{color:#fff}
+.row-page{animation:sxPageIn .34s ease both}
+
+/* PC inline expanding search in the nav (mobile: icon page). */
+.nav-search{display:none}
+@media(min-width:821px){
+  .nav-search{display:block;position:relative;width:42px;height:42px;flex:none}
+  .nav-search-link{display:none}
+  .nav-search-form{position:absolute;right:0;top:50%;transform:translateY(-50%);
+    width:42px;height:42px;display:flex;align-items:center;gap:8px;
+    padding:0 12px;border-radius:99px;color:#fff;
+    background:rgba(6,6,7,.94);border:1px solid rgba(255,255,255,.38);
+    box-shadow:0 14px 38px rgba(0,0,0,.5);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    opacity:0;visibility:hidden;pointer-events:none;
+    transition:width .32s cubic-bezier(.2,.8,.3,1),opacity .2s,visibility 0s .32s}
+  .nav-search.open .nav-search-form{width:min(300px,42vw);opacity:1;
+    visibility:visible;pointer-events:auto;transition:width .32s cubic-bezier(.2,.8,.3,1),opacity .2s}
+  .nav-search-form svg{flex:none;color:var(--mut)}
+  .nav-search-form input{flex:1;min-width:0;background:none;border:0;outline:none;
+    color:var(--txt);font-size:14.5px;font-weight:600}
+  .nav-search-form input::placeholder{color:var(--dim)}
+  .nav-search-form input::-webkit-search-cancel-button{display:none}
+  .nav-search-x{display:grid;place-items:center;width:28px;height:28px;
+    min-height:28px;border-radius:50%;color:var(--mut);flex:none}
+  .nav-search-x:hover{background:rgba(255,255,255,.1);color:#fff}
+  .nav-search-drop{position:absolute;right:0;top:calc(100% + 14px);
+    width:min(384px,90vw);max-height:min(70dvh,560px);overflow-y:auto;
+    background:#141419;border:1px solid rgba(255,255,255,.14);
+    border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.78);
+    z-index:330;animation:panelIn .26s cubic-bezier(.2,.9,.3,1) both;
+    scrollbar-width:thin}
+  .nav-search-item{display:flex;gap:12px;align-items:center;
+    padding:10px 12px;color:inherit;text-decoration:none}
+  .nav-search-item:hover,.nav-search-item.on{background:rgba(255,255,255,.06)}
+  .nav-search-item img,.nav-search-thumb{width:96px;aspect-ratio:16/9;
+    object-fit:cover;border-radius:8px;flex:none;background:#22222a;display:block}
+  .nav-search-meta{min-width:0}
+  .nav-search-meta b{display:block;font-size:14.5px;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
+  .nav-search-meta span{color:var(--mut);font-size:12.5px;font-weight:700;
+    display:block;margin-top:2px;white-space:nowrap;overflow:hidden;
+    text-overflow:ellipsis}
+  .nav-search-empty{padding:20px 16px;color:var(--mut);font-size:14px;
+    text-align:center;line-height:1.55}
+  .nav-search-all{width:100%;padding:13px 16px;text-align:left;
+    font-weight:800;font-size:13.5px;color:#54b9c5;
+    border-top:1px solid var(--line)}
+  .nav-search-all:hover{background:rgba(255,255,255,.05)}
+}
+
+/* Notification clear (view -> read -> clear) */
+.notif-head .notif-clear{color:#ff8ba0}
+.notif-head .notif-clear:hover{text-decoration:underline}
+
+/* Account section tabs + overview summary */
+.acct-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;
+  padding:2px 2px 14px;margin-top:4px;-webkit-overflow-scrolling:touch}
+.acct-tabs::-webkit-scrollbar{display:none}
+.acct-tab{flex:none;display:inline-flex;align-items:center;gap:7px;
+  padding:10px 16px;border-radius:99px;border:1px solid var(--line);
+  background:var(--panel);color:var(--mut);font-weight:800;
+  font-size:13.5px;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.acct-tab svg{flex:none}
+.acct-tab:hover{color:var(--txt);transform:translateY(-1px)}
+.acct-tab.on{background:var(--txt);color:var(--bg);border-color:var(--txt)}
+.acct-summary{display:grid;gap:12px;
+  grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.acct-summary .acct-menu-item{height:100%}
+
+/* v1.0.17 audit fixes: row headings clear the floating nav,
+   account tab bar never clips, footer text never truncates. */
+html{scroll-padding-top:96px}
+.row{scroll-margin-top:96px}
+.acct-tabs{padding:6px 2px 16px;margin-top:0}
+.acct-tab{white-space:nowrap}
+.footer-brand,.footer-col{min-width:0}
+.footer-brand p{overflow-wrap:break-word;word-break:normal}
+
+/* v1.0.18 web UI fixes */
+/* Share/download/trailer popup always inside the viewport:
+   capped width+height, scrolls internally, share link input
+   itself styled (CSS previously targeted a descendant input
+   that never exists, so the field overflowed/clipped). */
+.overlay-pop{display:flex;align-items:flex-start;justify-content:center;
+  padding:16px;box-sizing:border-box}
+.overlay-pop .modal-card{width:min(460px,calc(100vw - 32px));
+  max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);
+  overflow-y:auto;overscroll-behavior:contain;margin:auto;
+  box-sizing:border-box}
+.overlay-pop .modal-card.modal-wide{width:min(760px,calc(100vw - 32px))}
+input.share-link,.share-link input{display:block;width:100%;
+  max-width:100%;box-sizing:border-box;background:#101014;
+  border:1px solid #33333c;border-radius:10px;padding:13px 14px;
+  font-size:13.5px;color:var(--mut);outline:none;
+  text-overflow:ellipsis}
+input.share-link:focus{border-color:#fff;color:#fff}
+/* Account tabs: bar fits the page width, tabs never shrink or
+   clip their label; overflow scrolls with the active tab
+   scrolled into view (AccountView). */
+.acct-tabs{max-width:100%;box-sizing:border-box;
+  scroll-padding-inline:16px}
+.acct-tab{flex:0 0 auto;max-width:calc(100vw - 48px)}
+/* Sign Up per-field validation message */
+.field-error{margin:6px 2px 0;font-size:13px;font-weight:700;
+  color:#ff8ba0;line-height:1.45}
+.field input[aria-invalid="true"]{border-color:#ff4d6d!important}
+
+/* ---- v1.0.19 owner findings (public) ---- */
+/* Scroll: preview html{scroll-behavior:smooth} turned every
+   route-change scroll-to-top into a visible smooth ride up from
+   the footer (guest/sign-in -> Home, Home/Movies/Series/
+   Animation switches). Page scroll is instant now; row tracks
+   keep their own smooth horizontal scroll (preview rule). */
+html{scroll-behavior:auto}
+body{overflow-anchor:none}
+
+/* Mobile skeleton = mobile layout: same hero height/content
+   position, announcement strip, row gutter/head/track and
+   112px portrait cards as the real mobile page, so nothing
+   jumps when data lands. Tablet/iPad keep the in-between sizes. */
+.skl-announce{height:86px;border-radius:17px;margin:14px var(--pad) 22px}
+@media(max-width:900px){
+  .skl-announce{height:104px;margin:12px 12px 18px}
+  .skl-hero .hero-content{left:16px;right:16px;bottom:11%;max-width:86vw}
+  .skl-kicker{width:150px;margin-bottom:12px}
+  .skl-title{width:min(320px,82%);height:40px;margin-bottom:12px}
+  .skl-syn{width:min(300px,78%);margin-bottom:18px}
+  .skl-btn{width:104px;height:44px}
+  .skl-btn-wide{width:132px}
+  .skl-rowhead{width:170px;height:17px}
+  .rows .skl-track{padding:4px 14px 8px}
+  .skl-card{width:112px}
+}
+@media(min-width:701px) and (max-width:1100px){
+  .skl-card{width:132px}
+  .skl-announce{margin-left:20px;margin-right:20px}
+}
+/* Account skeleton mirrors the Netflix-style account layout:
+   sidebar tabs + content cards on desktop/tablet, stacked on
+   phone (see .acct-layout below). */
+.skl-acct-layout{display:grid;grid-template-columns:230px 1fr;gap:26px;align-items:start}
+.skl-acct-side{display:grid;gap:10px}
+.skl-acct-tab{height:44px;border-radius:12px}
+@media(max-width:899px){
+  .skl-acct-layout{grid-template-columns:1fr;gap:16px}
+  .skl-acct-side{display:flex;overflow:hidden}
+  .skl-acct-tab{flex:0 0 118px}
+}
+/* Profiles skeleton: corner logo + centred title/tiles, like
+   the real Who's watching gate. */
+.skl-profiles-logo{position:absolute;top:22px;left:22px;width:128px;height:26px;border-radius:8px}
+#profileView{position:relative}
+
+/* Profile popups (Add Profile / PIN / account menu): solid
+   backdrop, NO background blur (owner v1.0.19). Detail/request
+   popups keep their dim+blur. */
+.overlay-pop.no-blur{background:rgba(0,0,0,.78);
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+.panel.profile-panel{background:#141419;
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* Player embed: ONLY the embed + one back arrow. No STREAMX
+   title/top/bottom bars over the partner player (two bars
+   overriding the embed's own controls). Back sits 48px
+   (~half inch) below its old top-bar position. */
+.embed-only{position:absolute;inset:0;background:#000}
+.embed-only iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.embed-back{position:absolute;left:calc(14px + env(safe-area-inset-left,0px));
+  top:calc(68px + env(safe-area-inset-top,0px));z-index:8;
+  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  color:#fff;background:rgba(8,8,11,.62);
+  border:1px solid rgba(255,255,255,.28);
+  box-shadow:0 10px 30px rgba(0,0,0,.5);transition:background .18s,transform .18s}
+.embed-back:hover{background:rgba(8,8,11,.88)}
+.embed-back:active{transform:scale(.94)}
+
+/* Hero: outer border/glow takes the current movie's colour
+   (backdrop dominant colour sampled in Hero.jsx, gradient
+   fallback), and the S mark sits in the hero corner on every
+   size, mobile included. */
+.hero-zone{transition:background .8s ease}
+.hero-frame{background:linear-gradient(135deg,
+    var(--hero-c1,rgba(255,255,255,.20)),
+    var(--hero-c2,rgba(255,45,85,.16)) 45%,
+    rgba(255,255,255,.06) 72%,
+    var(--hero-c1,rgba(255,92,61,.14)));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),
+    0 12px 46px var(--hero-glow,transparent),
+    0 0 0 1px var(--hero-ring,transparent);
+  transition:background .8s ease,box-shadow .8s ease}
+.hero-sx{position:absolute;top:14px;right:14px;z-index:5;
+  width:26px;height:26px;line-height:0;pointer-events:none;
+  display:block!important}
+.hero-sx .sx-mark{width:26px;height:26px;opacity:.95;
+  filter:drop-shadow(0 2px 8px rgba(0,0,0,.7))}
+@media(max-width:820px){
+  .hero-sx{top:10px;right:10px;width:22px;height:22px}
+  .hero-sx .sx-mark{width:22px;height:22px}
+}
+
+/* Footer: small + simple — one compact bar, links inline. */
+.site-footer{margin-top:26px;padding:0 var(--pad) calc(26px + var(--bottombar))}
+.footer-shell{border-radius:18px;padding:20px clamp(18px,3vw,30px) 16px}
+.footer-simple{display:flex;align-items:center;gap:14px 26px;flex-wrap:wrap}
+.footer-simple .footer-brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.footer-caption{font-size:13px;color:var(--mut);font-weight:600}
+.footer-links{display:flex;align-items:center;gap:4px 18px;flex-wrap:wrap;margin-left:auto}
+.footer-links a,.footer-links button{color:var(--mut);font-size:13.5px;font-weight:600;
+  padding:6px 0;text-decoration:none;transition:color .15s}
+.footer-links a:hover,.footer-links button:hover{color:#fff}
+.footer-tg{padding:8px 14px;font-size:13px}
+@media(max-width:820px){
+  .site-footer{padding:0 12px calc(24px + var(--bottombar))}
+  .footer-shell{padding:18px 16px 14px;border-radius:16px}
+  .footer-links{margin-left:0;gap:2px 15px}
+}
+
+/* Who's watching: Netflix-simple — logo in the corner, plain
+   centred profiles, smooth staggered rise + hover. */
+.profile-logo{position:absolute;top:20px;left:22px;z-index:2}
+.profile-wrap h1{font-weight:800}
+.profiles-gate .profile{animation:sxProfileIn .45s cubic-bezier(.2,.8,.3,1) both}
+.profiles-gate .profile:nth-child(2){animation-delay:.05s}
+.profiles-gate .profile:nth-child(3){animation-delay:.1s}
+.profiles-gate .profile:nth-child(4){animation-delay:.15s}
+.profiles-gate .profile:nth-child(5){animation-delay:.2s}
+.profiles-gate .profile:nth-child(6){animation-delay:.25s}
+@keyframes sxProfileIn{from{opacity:0;transform:translateY(14px) scale(.96)}
+  to{opacity:1;transform:none}}
+.profiles-gate .profile .ava{transition:transform .22s cubic-bezier(.2,.8,.3,1),border-color .18s}
+.profiles-gate .profile:hover .ava{transform:scale(1.045)}
+.profiles-gate .profile:active .ava{transform:scale(.97)}
+@media(max-width:560px){
+  .profile-logo{top:14px;left:16px}
+  #profileView{padding-top:74px}
+  .profile{width:clamp(88px,26vw,112px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .profiles-gate .profile{animation:none}
+}
+
+/* Account page: main site navigation goes away (Netflix
+   style) — logo + bell + avatar stay, account has its own
+   sidebar navigation. Bottom nav hidden on /account too. */
+#topNav.acct-nav .nav-links,#topNav.acct-nav .nav-search,
+#topNav.acct-nav .nav-search-link,#topNav.acct-nav .nav-req,
+#topNav.acct-nav .nav-icon.tg{display:none!important}
+body:has(.acct-main-page) #bottomNav{display:none!important}
+.acct-layout{display:grid;grid-template-columns:230px minmax(0,1fr);
+  gap:28px;align-items:start;margin-top:18px}
+.acct-layout .acct-tabs{flex-direction:column;overflow:visible;
+  position:sticky;top:92px;padding:0;gap:4px}
+.acct-layout .acct-tab{width:100%;justify-content:flex-start;
+  text-align:left;padding:11px 14px;border-radius:12px}
+.acct-content{min-width:0}
+.acct-content>.acct-card,.acct-content>.acct-summary{margin-top:0}
+.acct-overview-cards{display:grid;gap:12px;
+  grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));
+  margin-bottom:8px}
+.acct-profile-strip{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.acct-profile-strip .strip-ava{width:52px;height:52px;border-radius:12px;
+  display:grid;place-items:center;font-family:var(--font-archivo),Archivo,sans-serif;
+  font-weight:900;font-size:20px;color:#fff;overflow:hidden;flex:none;
+  border:2px solid transparent;cursor:pointer;padding:0}
+.acct-profile-strip .strip-ava img{width:100%;height:100%;object-fit:cover}
+.acct-profile-strip .strip-ava.on{border-color:#fff}
+.acct-profile-strip .strip-add{background:transparent;
+  border:2px dashed rgba(255,255,255,.35);color:var(--mut);
+  font-size:26px;font-weight:300}
+.acct-profile-strip .strip-add:hover{border-color:#fff;color:#fff}
+@media(max-width:899px){
+  .acct-layout{grid-template-columns:1fr;gap:14px}
+  .acct-layout .acct-tabs{flex-direction:row;overflow-x:auto;
+    position:static;padding:6px 2px 12px}
+  .acct-layout .acct-tab{width:auto;flex:0 0 auto}
+}
+/* iPad/tablet account + detail never break: fluid inner,
+   wrapping head rows, detail card fits with margin. */
+@media(min-width:701px) and (max-width:1100px){
+  .acct-inner{max-width:100%}
+  .detail{width:min(860px,calc(100vw - 40px))}
+  .acct-head{gap:14px}
+}
+@media(max-width:700px){
+  .detail{width:100%}
+  .detail-hero-content{left:16px;right:16px}
+  .detail-body{padding:8px 16px 40px}
+  .acct-head{flex-direction:column;align-items:flex-start}
+  .acct-head>div{min-width:0!important;width:100%}
+  .set-row{flex-wrap:wrap;row-gap:8px}
+}
+.detail .meta-line,.detail-hero-content .meta-line{flex-wrap:wrap}
+
+/* ---- Visual audit small fixes (public) ---- */
+/* Header: hamburger carries the overflow on mobile (nav links,
+   My Requests label, Subscribe/Coins, Telegram); the bar itself
+   keeps logo + search + requests icon + bell + account on one
+   line, nothing clipped. Desktop: no hamburger. */
+.nav-burger{display:none}
+@media(max-width:820px){
+  .nav-burger{display:grid;flex:none}
+  #topNav{gap:8px}
+  #topNav .nav-icon.tg{display:none} /* in hamburger menu */
+}
+.panel.nav-panel{left:12px;right:auto;top:calc(70px + env(safe-area-inset-top,0px));
+  width:min(280px,calc(100vw - 24px));padding:8px;z-index:320}
+.panel.nav-panel .menu-item{display:flex;align-items:center;width:100%;
+  text-align:left;padding:12px 14px;border-radius:11px;font-weight:700;
+  color:var(--txt);text-decoration:none;background:none;border:0;
+  font-size:15px;cursor:pointer}
+.panel.nav-panel .menu-item:hover,.panel.nav-panel .menu-item.on{
+  background:rgba(255,255,255,.07)}
+/* My Requests label: full label wherever it fits, icon-only only
+   on small phones (label lives in the hamburger menu there). */
+@media(min-width:761px){.nav-req .req-label{display:inline}}
+.nav-req{flex:none}
+/* Hero age: ONE badge (meta chip) — corner duplicate removed in
+   Hero.jsx; chip never clips/wraps. */
+.hero-meta .chip{white-space:nowrap;flex:none}
+.hero-meta{align-items:center}
+/* Card badges align with the genre line (same left edge), and
+   genre text always clears the watermark. */
+.poster .p-badge{left:11px;border-radius:4px;
+  max-width:calc(100% - 22px)}
+.poster .p-genre{max-width:calc(100% - 48px)}
+.poster .p-sx{z-index:4}
+/* Top 10 rank: 10 fits like 1-9 (smaller, no negative tracking
+   clip), rank never overlaps the poster title/badge. */
+.rank-card{min-width:0}
+.rank-num{flex:none}
+.rank-card.rank-10 .rank-num{font-size:clamp(88px,9.5vw,142px);
+  letter-spacing:-.04em;margin-right:-8px}
+@media(max-width:820px){
+  .rank-card.rank-10 .rank-num{font-size:72px;margin-right:-6px}}
+/* Footer: no empty slab — compact bar, brand+caption stacked,
+   links aligned centre, wraps cleanly on phones. */
+.footer-shell{padding:16px clamp(16px,3vw,26px) 14px}
+.footer-simple{align-items:center;row-gap:10px}
+.footer-simple .footer-brand{flex-direction:column;align-items:flex-start;
+  gap:4px;flex:none}
+.footer-links{align-items:center;row-gap:2px}
+.footer-links a,.footer-links button{display:inline-flex;align-items:center;
+  min-height:32px;white-space:nowrap}
+@media(max-width:820px){
+  .footer-simple{flex-direction:column;align-items:flex-start}
+  .footer-links{margin-left:0}}
+/* Series (and Movies/Animation) serial grid: cards never force
+   horizontal scroll; hover lift is not clipped at the top. */
+.grid{min-width:0}
+.grid .card{min-width:0;width:auto}
+.grid .card-meta{min-width:0}
+.page .grid{padding-top:6px;margin-top:-6px}
+.row-track{overscroll-behavior-x:contain;scroll-padding-inline:16px}
+/* OTT chips/tiles: last tile fully reachable (end padding),
+   logo/count never clip inside the tile. */
+.ott-track{scroll-padding-inline:2px;padding-right:18px;
+  overscroll-behavior-x:contain}
+.ott-tile{min-width:0}
+.ott-logo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  max-width:100%}
+.ott-count{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* My List skeleton matches the real grid exactly. */
+.skl-card-grid{min-width:0;width:auto}
+.skl-card-grid .skl-line{width:72%}
+.skl-card-grid .skl-poster{width:100%}
+/* Account tabs: last tab fully scrollable into view, no clip;
+   active tab label never truncated. */
+.acct-layout .acct-tabs{scroll-padding-inline:14px}
+@media(max-width:899px){
+  .acct-layout .acct-tabs{padding:6px 14px 12px 2px;
+    -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .acct-layout .acct-tab{white-space:nowrap;max-width:none}}
+/* Premium / Coins / Help / Legal: one spacing rhythm. */
+.acct-inner>.sub{line-height:1.6;margin-bottom:22px}
+.acct-inner>.acct-card{margin-bottom:16px}
+.acct-inner>.acct-card:last-child{margin-bottom:0}
+.plan-grid{margin:0 0 16px;align-items:stretch}
+.plan-card{display:flex;flex-direction:column}
+.plan-card ul{flex:1}
+.legal-wrap .sub{line-height:1.65}
+.legal-body h2:first-child{margin-top:0}
+.legal-body>*:last-child{margin-bottom:0}
+.legal-switch{row-gap:8px}
+.faq:last-child{margin-bottom:0}
+@media(max-width:620px){
+  .acct-inner>.sub{margin-bottom:18px}
+  .plan-card{padding:20px}
+  .legal-body{font-size:15px}}
+/* Profiles loading: skeleton is a real centred gate, never blank. */
+#profileView .profile-wrap{min-width:0}
+.skl-profiles-title{max-width:calc(100vw - 36px)}
+
+/* ===== v1.0.20 responsive / PWA safe-area (scoped supplement) =====
+   Locked preview design unchanged: every rule below only (a) stops
+   clipping/overflow at widths the preview geometry does not fit,
+   (b) clears the iPhone notch/home-indicator (status bar is
+   black-translucent + viewport-fit=cover, so content must inset
+   itself), (c) meets mobile touch/iOS-zoom minimums, or (d) keeps
+   skeleton space equal to the real layout. Audited rendered at
+   320/360/390/430/768/1024/1440. */
+/* no horizontal page scroll, ever; clip (not hidden) keeps sticky
+   working and stops a stray wide child shifting the whole page */
+html,body{overflow-x:clip}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img,video,iframe{max-width:100%}
+h1,h2,h3{overflow-wrap:break-word}
+a,button,input,select,textarea,label{touch-action:manipulation}
+@media(display-mode:standalone){
+  /* installed app feel: no rubber-band chaining to the browser */
+  body{overscroll-behavior-y:none}
+  #topNav,#bottomNav{-webkit-user-select:none;user-select:none;
+    -webkit-touch-callout:none}
+}
+/* hero height on svh: dvh resized the hero (and jumped the rows)
+   every time the mobile URL bar hid/showed; svh is stable */
+.hero{height:min(82svh,780px)}
+@media(max-width:900px){.hero{height:62svh}}
+#loginView,#profileView{min-height:100svh}
+/* skeleton cards = real cards at tablet widths too (was 132px vs
+   real 112px <=900 and 140px >900, so rows jumped on load) */
+@media(min-width:701px) and (max-width:900px){.skl-card{width:112px}}
+@media(min-width:901px){.skl-card{width:clamp(140px,13vw,188px)}}
+/* tablet nav 821-1180: preview pill geometry needs ~1117px, so at
+   1024 the bell/avatar sat off-screen (clipped, unreachable).
+   Compact the same pills; nothing is hidden. */
+@media(min-width:821px) and (max-width:1180px){
+  #topNav{gap:12px;top:calc(14px + env(safe-area-inset-top,0px))}
+  #topNav .logo{padding:9px 12px}
+  .nav-links{gap:4px;min-width:0}
+  .nav-links a{padding:9px 10px;font-size:13.5px;white-space:nowrap}
+  .nav-right{gap:6px;flex:none}
+  .nav-req{padding:0 10px}
+}
+@media(min-width:821px) and (max-width:980px){
+  #topNav{gap:8px}
+  #topNav .logo{padding:8px 10px;font-size:20px}
+  .nav-links a{padding:8px 7px;font-size:13px}
+  .nav-right .nav-icon,.nav-right .nav-ava{width:38px;height:38px}
+  .nav-req{padding:0;width:38px;justify-content:center}
+  .nav-req .req-label{display:none}
+}
+@media(min-width:1181px){
+  #topNav{top:calc(14px + env(safe-area-inset-top,0px))}
+}
+/* safe-area: fixed/absolute chrome clears notch + home indicator
+   at every width (landscape phones included) */
+.panel{top:calc(76px + env(safe-area-inset-top,0px));
+  right:max(var(--pad),env(safe-area-inset-right,0px));
+  max-height:calc(100dvh - 92px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+.page{padding-top:calc(104px + env(safe-area-inset-top,0px))}
+.catalog-bar{padding-top:calc(104px + env(safe-area-inset-top,0px))}
+.hero-zone ~ .catalog-bar{padding-top:10px}
+.rows.flat{padding-top:calc(104px + env(safe-area-inset-top,0px))}
+.legal-page{padding-top:calc(26px + env(safe-area-inset-top,0px))}
+.err-page{padding-top:calc(118px + env(safe-area-inset-top,0px))}
+.hero-content{left:max(var(--pad),env(safe-area-inset-left,0px))}
+.hero-dots{right:max(var(--pad),env(safe-area-inset-right,0px))}
+.player-top{padding-top:calc(20px + env(safe-area-inset-top,0px));
+  padding-left:max(clamp(16px,3.5vw,44px),env(safe-area-inset-left,0px));
+  padding-right:max(clamp(16px,3.5vw,44px),env(safe-area-inset-right,0px))}
+/* --bottombar already includes the bottom inset; the old rule
+   added env() again, floating player controls 34px too high */
+.player-bottom{padding-bottom:calc(16px + var(--bottombar));
+  padding-left:max(clamp(16px,3.5vw,44px),env(safe-area-inset-left,0px));
+  padding-right:max(clamp(16px,3.5vw,44px),env(safe-area-inset-right,0px))}
+.player-stage.tpl-glass .player-top{top:calc(14px + env(safe-area-inset-top,0px));
+  left:max(14px,env(safe-area-inset-left,0px));
+  right:max(14px,env(safe-area-inset-right,0px))}
+.player-stage.tpl-glass .player-bottom{bottom:calc(14px + var(--bottombar));
+  left:max(14px,env(safe-area-inset-left,0px));
+  right:max(14px,env(safe-area-inset-right,0px))}
+/* popups/modals always fully inside the screen incl. insets */
+.overlay-pop{padding:calc(16px + env(safe-area-inset-top,0px))
+  calc(16px + env(safe-area-inset-right,0px))
+  calc(16px + env(safe-area-inset-bottom,0px))
+  calc(16px + env(safe-area-inset-left,0px))}
+.overlay-pop .modal-card{max-height:100%}
+.overlay{padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
+.popup-card{left:max(clamp(12px,3vw,44px),env(safe-area-inset-left,0px))}
+@media(max-width:820px){
+  .page{padding-top:calc(78px + env(safe-area-inset-top,0px))}
+  .catalog-bar{padding-top:calc(84px + env(safe-area-inset-top,0px))}
+  .hero-zone ~ .catalog-bar{padding-top:10px}
+  .panel{top:calc(72px + env(safe-area-inset-top,0px));
+    right:max(12px,env(safe-area-inset-right,0px))}
+  .panel.notif-panel{max-height:calc(100dvh - 176px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+  .popup-card{left:max(12px,env(safe-area-inset-left,0px));
+    right:max(12px,env(safe-area-inset-right,0px));width:auto}
+  /* iOS Safari auto-zooms (and clips the form) on focus when the
+     field font is under 16px; auth fields were 14.5px */
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),
+  select,textarea{font-size:16px}
+  /* preview's #loginView .field input (14.5px) outranks the rule
+     above; name it so auth fields really reach 16px */
+  #loginView .field input,.field input,.search input,
+  input.share-link{font-size:16px}
+  /* touch targets >=44px: block controls grow to 44; compact nav
+     icons keep their locked visual size and get a 44px hit area */
+  .btn,.signin-btn,.auth-tabs button,.social button,.guest-btn,
+  .sf-chip,.sf-clear,.seg button,.acct-tab,.legal-switch a,
+  .forgot-link,.theme-toggle,.icon-btn,
+  input:not([type=checkbox]):not([type=radio]),select{min-height:44px}
+  .legal-switch a{display:inline-flex;align-items:center}
+  .footer-col a,.footer-links a,.footer-links button{
+    min-height:44px;display:inline-flex;align-items:center}
+  .footer-brand .logo-link{min-height:44px;display:inline-flex;
+    align-items:center}
+  .close-x{width:44px;height:44px;
+    top:calc(16px + env(safe-area-inset-top,0px));
+    right:max(16px,env(safe-area-inset-right,0px))}
+  .popup-card .x{width:44px;height:44px}
+  .row-head .see{min-height:44px;display:inline-flex;align-items:center}
+  #topNav .nav-icon,#topNav .nav-req,#topNav .nav-ava,
+  #topNav .logo-link{position:relative}
+  #topNav .nav-icon::after,#topNav .nav-req::after,
+  #topNav .nav-ava::after{content:"";position:absolute;inset:-6px}
+  #topNav .logo-link::after{content:"";position:absolute;inset:-6px 0}
+  .hero-dots button::after{content:"";position:absolute;inset:-20px -4px}
+  input[type=checkbox],input[type=radio]{width:20px;height:20px;flex:none}
+  label:has(>input[type=checkbox]),label:has(>input[type=radio]){
+    min-height:44px;display:inline-flex;align-items:center;gap:8px}
+  .inline-legal{padding:15px 4px;margin:-15px -2px}
+  /* account Help & Legal inline links: 44px hit area, same look */
+  .acct-card p a{padding:13px 2px;margin:-13px 0}
+}
+/* iPad (821-1180) also auto-zooms under-16px fields on focus */
+@media(min-width:821px) and (max-width:1180px){
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),
+  select,textarea,#loginView .field input,.field input,
+  .search input{font-size:16px}
+}
+@media(max-width:560px){
+  /* hero/detail titles: a long word must wrap, never clip away */
+  .hero-content{left:max(16px,env(safe-area-inset-left,0px));
+    right:max(16px,env(safe-area-inset-right,0px));max-width:none}
+  .hero-title{overflow-wrap:anywhere}
+  .detail-hero-content{left:max(18px,env(safe-area-inset-left,0px));
+    right:max(18px,env(safe-area-inset-right,0px))}
+  .detail-hero h1{overflow-wrap:anywhere}
+  .skl-kicker{width:min(150px,60%)}
+}
+/* reduced motion: preview already collapses durations; also stop
+   the ken-burns drift, hero crossfade and snap fighting */
+@media(prefers-reduced-motion:reduce){
+  .hero-slide{transition:none}
+  .player-stage.playing img{animation:none}
+  .row-track,.cast-track,.shot-track,.ott-track{scroll-behavior:auto}
+  .card:hover .poster,.ott-tile:hover,.nav-links a:hover{transform:none}
+}
+
+/* ---- audit round: a11y / mobile / card structure (supplement) ---- */
+/* Visible keyboard focus everywhere (preview had none on web);
+   mouse/touch focus stays ring-free via :focus-visible. */
+:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:6px}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline-offset:0}
+/* Skip link: first tab stop jumps past the fixed nav. */
+.skip-link{position:fixed;left:12px;top:-64px;z-index:700;background:#fff;color:#0a0a0c;
+  font-weight:800;font-size:14px;padding:11px 18px;border-radius:99px;text-decoration:none;
+  transition:top .18s ease}
+.skip-link:focus{top:calc(12px + env(safe-area-inset-top,0px))}
+/* Card is a <div> now (buttons must not nest inside the card <a>):
+   a stretched link covers the card, hover actions sit above it. */
+.card{position:relative}
+.card-stretch{position:absolute;inset:0;z-index:3;border-radius:10px}
+.poster .p-hover{pointer-events:none}
+.poster .p-hover .acts button{pointer-events:auto}
+.card:focus-within .poster{transform:translateY(-5px) scale(1.035);
+  box-shadow:0 18px 40px rgba(0,0,0,.65)}
+/* Visually-hidden page heading (hero carries the visual title). */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media(max-width:820px){
+  /* 44px min-height crushed the in-poster hover actions (they
+     share a 112px card); they keep preview size, hit area grows
+     via the overlay row instead. */
+  .p-hover .acts .icon-btn{min-height:0}
+  /* close-x safe-area offset only where it anchors to the screen
+     (detail/search); inside a centred modal it pushed the X
+     down over the title. */
+  .overlay-pop .modal-card .close-x{top:16px;right:16px}
+  .detail .close-x{top:calc(16px + env(safe-area-inset-top,0px))}
+  /* hero dots: ::after hit area needs a positioned button */
+  .hero-dots button{position:relative}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;
+    animation-iteration-count:1!important;transition-duration:.01ms!important;
+    scroll-behavior:auto!important}
+}
+.row-arrow:disabled{opacity:0!important;pointer-events:none}
+
+/* Lazy row placeholder reserves the real row height (heading +
+   track) so scrolling never jumps when cards populate. */
+.row{min-height:0}
+@media(max-width:820px){
+  .row-track{scrollbar-width:none}
+  .row-track::-webkit-scrollbar{display:none}
+}
+/* Player: back arrow half inch lower, no title chrome. */
+.player-top{padding-top:calc(68px + env(safe-area-inset-top,0px))}
+.player-back{flex:none}
+.player-sub{font-weight:800;font-size:14px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+/* Footer: short + small (owner) — essential links only. */
+.site-footer{margin-top:18px;padding-bottom:calc(18px + var(--bottombar))}
+.footer-shell{padding:14px clamp(16px,3vw,24px) 12px;border-radius:16px}
+.footer-caption{font-size:12.5px}
+.footer-links{gap:2px 16px}
+.footer-links a,.footer-links button{font-size:13px;min-height:36px}
+/* Mobile navigation: bottom bar fixed in its place above the
+   home indicator; hamburger (three-line) panel opens directly
+   under the top bar beside it, never dropped mid-screen. */
+@media(max-width:820px){
+  #bottomNav{bottom:calc(10px + env(safe-area-inset-bottom,0px));
+    left:max(10px,env(safe-area-inset-left,0px));
+    right:max(10px,env(safe-area-inset-right,0px));z-index:240}
+  .panel.nav-panel{top:calc(72px + env(safe-area-inset-top,0px));
+    left:max(12px,env(safe-area-inset-left,0px));right:auto}
+  #topNav{flex-wrap:nowrap;max-width:100vw}
+  #topNav .logo-link{min-width:0;overflow:hidden}
+  .site-footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  .footer-simple{flex-direction:column;align-items:flex-start;gap:6px}
+  .footer-links{margin-left:0;gap:0 14px}
+  .footer-links a,.footer-links button{min-height:40px}
+}
+/* Mobile detail (owner): hero/poster smaller, nothing half-cut.
+   Long poster no longer sits far below at full size; trailer
+   frame fits the screen with its title + back button. */
+@media(max-width:700px){
+  .detail-hero{aspect-ratio:16/9;min-height:0;max-height:300px}
+  .detail-hero-content{bottom:12px}
+  .detail-hero h1{font-size:24px;margin-bottom:12px}
+  .hero-actions .btn{padding:11px 18px}
+  .poster-thumb{width:84px;margin:0 0 10px 14px;border-radius:8px}
+  .detail-body{padding:10px 16px calc(36px + env(safe-area-inset-bottom,0px))}
+  .detail-cols{gap:12px}
+  .overlay-pop{padding:calc(12px + env(safe-area-inset-top,0px)) 12px
+    calc(12px + env(safe-area-inset-bottom,0px))}
+  .overlay-pop .modal-card{padding:18px}
+  .trailer-frame{width:min(100%,calc((100dvh - 230px)*16/9));
+    margin:0 auto}
+  /* Detail skeleton mirrors the smaller mobile detail. */
+  .detail-hero.skl-hero{min-height:0}
+  .skl-hero .hero-content{bottom:12px}
+}
+.skl-detail-content{position:absolute;left:clamp(18px,4.5vw,48px);
+  right:18px;bottom:7%}
+@media(max-width:700px){.skl-detail-content{left:16px;right:16px;bottom:12px}}
+/* Footer Telegram pill (v1.0.26 design fix): the generic
+   .footer-links a rule (muted colour, 6px 0 padding) outranked
+   the preview .footer-tg pill, leaving a squashed blue blob with
+   grey text/icon. The pill rule below wins on specificity and
+   order: white icon+label centred on the Telegram gradient. */
+.footer-links a.footer-tg{display:inline-flex;align-items:center;gap:8px;
+  padding:8px 14px;min-height:36px;border-radius:99px;line-height:1;
+  white-space:nowrap;color:#fff;font-weight:800;font-size:13px;
+  background:linear-gradient(145deg,#37aee2,#1e96c8);
+  box-shadow:0 10px 26px rgba(34,158,217,.4);transition:transform .2s}
+.footer-links a.footer-tg:hover{color:#fff;transform:translateY(-1px)}
+.footer-links a.footer-tg svg{flex:none;display:block}
+
+/* ===== iPhone full-cover + detail facts (owner, 16 Pro Max) =====
+   viewport-fit=cover + black-translucent already ship; the gaps
+   were: html itself had no background (overscroll / Dynamic
+   Island band could flash white), the mobile 3-line menu is
+   removed (bottom nav carries every section, OTT included,
+   Telegram returns to the top bar), and the detail poster was
+   floated at 84px with facts wrapping around it. Layout sizes
+   elsewhere are untouched. */
+html{background:var(--bg)}
+@media(max-width:820px){
+  /* Telegram back in the top bar now the menu panel is gone;
+     logo + search + request + telegram fit one line at 440px
+     and step down together on narrower phones. */
+  #topNav .nav-icon.tg{display:grid}
+  #topNav{gap:8px}
+}
+@media(max-width:380px){
+  #topNav{gap:5px}
+  #topNav .nav-icon,#topNav .nav-req{width:34px;height:34px}
+  #topNav .logo{font-size:20px}
+}
+/* Detail facts: poster (real 2:3) beside the fact list on every
+   width; facts never wrap around a float. */
+.detail-facts{display:flex;gap:18px;align-items:flex-start;min-width:0}
+.detail-facts .poster-thumb{float:none;margin:0;flex:none;
+  width:148px;aspect-ratio:2/3;height:auto;object-fit:cover;
+  border-radius:12px;border:1px solid var(--line);
+  box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.detail-facts .poster-art{display:block}
+.fact-list{flex:1;min-width:0}
+.fact-list .fact{margin:0 0 11px;overflow-wrap:break-word}
+.fact-list .fact>b{display:block;margin-bottom:5px;color:#d7d7dc;
+  font-size:11.5px;font-weight:800;letter-spacing:.09em;
+  text-transform:uppercase}
+.fact-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ott-logos{display:flex;flex-wrap:wrap;gap:7px}
+.ott-chip{display:inline-flex;align-items:center;min-height:34px;
+  padding:6px 13px;border-radius:9px;border:1px solid rgba(255,255,255,.16);
+  background:linear-gradient(135deg,#141419,#23232b 55%,#0b0b0e);
+  color:#fff;text-decoration:none;
+  font-family:var(--font-archivo),Archivo,sans-serif;font-weight:900;
+  font-size:15px;letter-spacing:-.3px;line-height:1;white-space:nowrap}
+.ott-chip:active{transform:scale(.97)}
+@media(max-width:700px){
+  .detail-facts{gap:14px}
+  .detail-facts .poster-thumb{width:112px;border-radius:10px}
+  /* Screenshots stay, sized to the phone: one full shot plus a
+     peek of the next (swipe), 16:9, never half-cut by padding. */
+  .shot{width:min(78vw,300px)}
+  .shot-track{padding:2px 2px 10px;scroll-padding-inline:2px}
+  .detail-body{padding-left:max(16px,env(safe-area-inset-left,0px));
+    padding-right:max(16px,env(safe-area-inset-right,0px))}
+}
+@media(max-width:380px){
+  .detail-facts .poster-thumb{width:96px}
+  .ott-chip{font-size:13.5px;padding:6px 10px}
+}
+@media(max-width:700px){
+  /* Detail popup is full-cover on the phone: hero art runs to
+     the very top edge (under the Dynamic Island), close-x keeps
+     its safe-area offset, body keeps the home-indicator inset.
+     The generic .overlay safe padding left a blurred band on
+     top and pushed the sheet past 100dvh. */
+  .overlay.detail-overlay{padding:0}
+  .detail-overlay .detail{margin:0;width:100%;min-height:100dvh;
+    border-radius:0}
+}
+
+/* ===== v1.0.29 detail PAGE (owner: popup নয়, আলাদা full page) =====
+   Poster/card click lands on the canonical /movie|series/<slug-sxid>
+   page: banner/backdrop full-width at the top, poster overlapping
+   it at real 2:3, proportional title (never huge on a big screen,
+   never broken on a phone), Play/Share/Download over the banner
+   shade, then banner story + every Add Content field in a
+   professional info grid, episodes/screenshots/related as grids.
+   Scoped to .detail-page so nothing else moves. */
+.detail-page{width:100%;max-width:none;margin:0;border-radius:0;
+  background:var(--bg);box-shadow:none;animation:none;overflow:visible}
+.detail-page .detail-hero{aspect-ratio:auto;
+  height:clamp(360px,58svh,560px);min-height:360px;max-height:560px;
+  background:#000;overflow:hidden}
+.detail-page .detail-hero .shade{background:
+  linear-gradient(0deg,var(--bg) 0,transparent 46%),
+  linear-gradient(90deg,rgba(0,0,0,.62),transparent 58%),
+  linear-gradient(180deg,rgba(0,0,0,.42),transparent 30%)}
+.detail-page .detail-hero-content{left:max(var(--pad),env(safe-area-inset-left,0px));
+  right:max(var(--pad),env(safe-area-inset-right,0px));bottom:30px;
+  max-width:min(780px,calc(100vw - 2*var(--pad)))}
+/* Title proportional to the screen: capped on desktop, wraps
+   cleanly (long word included) on a phone. */
+.detail-page .detail-hero h1{font-size:clamp(30px,4.2vw,52px);
+  line-height:1.04;letter-spacing:-.8px;margin:0 0 16px;
+  overflow-wrap:anywhere;text-wrap:balance}
+.detail-page .hero-actions{gap:10px}
+.detail-page .hero-actions .btn{min-height:46px}
+.detail-back{position:absolute;z-index:3;
+  top:calc(88px + env(safe-area-inset-top,0px));
+  left:max(var(--pad),env(safe-area-inset-left,0px));
+  display:inline-flex;align-items:center;gap:6px;min-height:40px;
+  padding:8px 16px 8px 11px;border-radius:99px;color:#fff;
+  font-weight:800;font-size:14px;background:rgba(10,10,13,.62);
+  border:1px solid rgba(255,255,255,.24);
+  backdrop-filter:blur(12px) saturate(150%);
+  -webkit-backdrop-filter:blur(12px) saturate(150%)}
+.detail-back:active{transform:scale(.97)}
+/* Body column matches the site gutter; bottom padding clears the
+   mobile bottom nav + home indicator (footer also follows). */
+.detail-page .detail-body{padding:0 max(var(--pad),env(safe-area-inset-right,0px))
+  calc(48px + env(safe-area-inset-bottom,0px))
+  max(var(--pad),env(safe-area-inset-left,0px));
+  max-width:1440px;margin:0 auto;width:100%}
+/* Poster overlaps the banner; story column starts below it. */
+.detail-main{display:grid;grid-template-columns:210px minmax(0,1fr);
+  gap:30px;align-items:start}
+.detail-poster-col{margin-top:-84px;position:relative;z-index:2}
+.detail-page .detail-poster-col .poster-thumb{float:none;margin:0;
+  width:210px;aspect-ratio:2/3;height:auto;object-fit:cover;
+  border-radius:14px;border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 24px 54px rgba(0,0,0,.62);display:block}
+.detail-info{padding-top:22px;min-width:0}
+.detail-info .syn{max-width:820px}
+/* Info grid: every Add Content field, one clean cell each. */
+.info-grid{display:grid;gap:12px;
+  grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.info-cell{background:var(--panel);border:1px solid var(--line);
+  border-radius:14px;padding:15px 17px;min-width:0}
+.info-cell>b{display:block;margin-bottom:7px;color:var(--mut);
+  font-size:11.5px;font-weight:800;letter-spacing:.09em;
+  text-transform:uppercase}
+.info-cell>span{font-size:15px;font-weight:650;line-height:1.5;
+  overflow-wrap:break-word}
+.info-cell .ott-logos,.info-cell .fact-chips{display:flex;
+  flex-wrap:wrap;gap:7px}
+/* Episodes + screenshots as grids (professional look, no arrows). */
+.ep-grid{display:grid;gap:4px 22px;
+  grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr))}
+.shot-grid{display:grid;gap:12px;
+  grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.shot-grid .shot{width:auto;flex:none}
+.detail-page .detail-sec{margin-top:38px}
+@media(max-width:820px){
+  /* iPhone full cover: banner edge-to-edge under the top bar,
+     title/actions clear of the bottom nav, no overflow. */
+  .detail-page .detail-hero{height:clamp(340px,54svh,460px);
+    min-height:340px;max-height:460px}
+  .detail-back{top:calc(74px + env(safe-area-inset-top,0px));
+    left:max(16px,env(safe-area-inset-left,0px));min-height:44px}
+  .detail-page .detail-hero-content{bottom:24px;
+    left:max(16px,env(safe-area-inset-left,0px));
+    right:max(16px,env(safe-area-inset-right,0px));
+    max-width:calc(100vw - 32px)}
+  .detail-page .detail-hero h1{font-size:clamp(26px,7.4vw,34px);
+    margin-bottom:13px}
+  .detail-page .detail-body{padding-left:max(16px,env(safe-area-inset-left,0px));
+    padding-right:max(16px,env(safe-area-inset-right,0px));
+    padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+  .detail-main{grid-template-columns:118px minmax(0,1fr);gap:16px}
+  .detail-poster-col{margin-top:-52px}
+  .detail-page .detail-poster-col .poster-thumb{width:118px;
+    border-radius:11px}
+  .detail-info{padding-top:14px}
+  .detail-info .syn{font-size:14.5px}
+  .info-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .info-cell{padding:13px 14px;border-radius:12px}
+  .info-cell>span{font-size:14px}
+  .shot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .detail-page .detail-sec{margin-top:30px}
+}
+@media(max-width:380px){
+  .detail-main{grid-template-columns:104px minmax(0,1fr);gap:13px}
+  .detail-page .detail-poster-col .poster-thumb{width:104px}
+  .shot-grid{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ===== v1.0.30 owner: portrait grid + detail grid =====
+   Movie grid/rows: tall portrait poster (2:3) with the title
+   under it on PC exactly like mobile — no landscape card, no
+   title hidden inside artwork, no hover-expand portal. These
+   rules pin that over preview.css so no stale wide/landscape
+   geometry can creep back. */
+.card .poster{aspect-ratio:2/3}
+.card .card-meta{display:flex}
+.grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));
+  gap:20px 12px}
+@media(max-width:820px){
+  .grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));
+    gap:16px 9px}
+}
+/* Detail: banner in place, meta line under the title. */
+.detail-hero-meta{margin:0 0 16px;flex-wrap:wrap;row-gap:7px;
+  text-shadow:0 2px 10px rgba(0,0,0,.75)}
+/* Left column: poster (correct 2:3 size) + small Streaming
+   panel; right column: story + Details info grid. */
+.detail-main{grid-template-columns:220px minmax(0,1fr)}
+.detail-page .detail-poster-col .poster-thumb{width:220px}
+.detail-streaming{margin-top:16px;background:var(--panel);
+  border:1px solid var(--line);border-radius:14px;
+  padding:15px 16px}
+.detail-streaming h2{font-size:12px;font-weight:800;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--mut);
+  margin:0 0 12px}
+.stream-row{padding:9px 0;border-top:1px solid var(--line)}
+.stream-row:first-of-type{border-top:0;padding-top:0}
+.stream-row>b{display:block;margin-bottom:6px;color:var(--mut);
+  font-size:11px;font-weight:800;letter-spacing:.09em;
+  text-transform:uppercase}
+.stream-row>span{font-size:13.5px;font-weight:650;line-height:1.5;
+  overflow-wrap:break-word}
+.stream-row .ott-logos,.stream-row .fact-chips{display:flex;
+  flex-wrap:wrap;gap:7px}
+.detail-details{margin-top:26px}
+.detail-details>h2{font-size:20px;font-weight:800;margin:0 0 16px}
+.detail-info .syn{margin-bottom:0}
+/* Cast as a grid (photo + name + role), screenshots/episodes
+   already grids; related titles are portrait poster cards. */
+.cast-grid{display:grid;gap:18px 12px;
+  grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+.cast-grid .cast{width:auto;min-width:0}
+.cast-grid .cast b{overflow-wrap:break-word}
+.related-grid .card{width:auto;min-width:0}
+@media(max-width:820px){
+  /* Phone: poster + story side by side, Streaming panel under
+     the poster, Details grid full-width below — nothing crushed
+     into the narrow right column, nothing half-cut. */
+  .detail-main{grid-template-columns:118px minmax(0,1fr);gap:16px}
+  .detail-page .detail-poster-col .poster-thumb{width:118px}
+  .detail-streaming{margin-top:12px;padding:12px 13px;
+    border-radius:12px}
+  .stream-row>span{font-size:12.5px}
+  .detail-info{display:contents}
+  .detail-info .syn{padding-top:14px;font-size:14.5px}
+  .detail-details{grid-column:1/-1;margin-top:8px}
+  .cast-grid{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));
+    gap:16px 10px}
+  .detail-hero-meta{margin-bottom:13px;font-size:13px}
+}
+@media(max-width:380px){
+  .detail-main{grid-template-columns:104px minmax(0,1fr);gap:13px}
+  .detail-page .detail-poster-col .poster-thumb{width:104px}
+}
+
+/* ===== v1.0.30 visual-audit fixes =====
+   (1) Detail Play/Share overlap: the poster column overlaps the
+   banner on the left, so on desktop the banner title/meta/
+   Play/Share sit RIGHT of the poster column — never under it.
+   On mobile the poster no longer overlaps the banner at all.
+   (2) Poster box is permanent (failed image = art box stays). */
+@media(min-width:821px){
+  .detail-page .detail-hero-content{
+    left:calc(max(var(--pad),env(safe-area-inset-left,0px),(100vw - 1440px)/2 + var(--pad)) + 252px);
+    max-width:min(780px,calc(100vw - 2*var(--pad) - 252px))}
+}
+.detail-poster-box{width:220px;aspect-ratio:2/3;border-radius:14px;
+  overflow:hidden;position:relative;flex:none;
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 24px 54px rgba(0,0,0,.62)}
+.detail-page .detail-poster-box .poster-thumb{position:absolute;
+  inset:0;width:100%;height:100%;object-fit:cover;margin:0;
+  border:0;border-radius:0;box-shadow:none}
+@media(max-width:820px){
+  .detail-poster-col{margin-top:18px}
+  .detail-poster-box{width:118px;border-radius:11px}
+  .detail-info .syn{padding-top:18px}
+}
+@media(max-width:380px){
+  .detail-poster-box{width:104px}
+}
+
+/* ===== v1.0.31 owner (public only): mobile/PWA first, simple hero,
+   no nav/popup blur, compact detail, navy glass cards =====
+   Background is a deep navy-blue glass tone (never plain black),
+   matched to the red brand gradient #FF2D55 -> #FF9500. */
+:root{--bg:#070d24;--bg2:#0a1230;--panel:#0d1738;--panel2:#12204a;
+  --line:rgba(140,170,255,.16)}
+body{background:
+  radial-gradient(90% 46% at 85% -6%,rgba(255,45,85,.20),transparent 62%),
+  radial-gradient(75% 42% at 4% 0%,rgba(38,78,190,.34),transparent 66%),
+  linear-gradient(180deg,#0a1332 0,#070d24 420px,#05081a 100%);
+  background-color:#070d24}
+.hero-zone{background:
+  radial-gradient(85% 70% at 84% -6%,rgba(255,45,85,.26),transparent 64%),
+  radial-gradient(65% 60% at 6% 0%,rgba(43,88,210,.38),transparent 70%),
+  linear-gradient(180deg,#0b1538 0,#08102a 72%,var(--bg) 100%);
+  padding-bottom:16px}
+/* Trending Now (first row) never enters the hero: the old mobile
+   .rows{margin-top:-52px} pulled it up over the hero frame. */
+.rows{margin-top:16px}
+@media(max-width:900px){
+  .rows{margin-top:14px}
+  .hero-zone{padding-bottom:12px}
+}
+/* Simple hero, shorter on the phone: genre/category, name,
+   rating, year + Play/More Info only. */
+.hero{height:min(72svh,680px);min-height:480px}
+.hero-kicker{letter-spacing:.2em;font-size:12px;margin-bottom:11px;
+  color:#ffd9e1;text-shadow:0 2px 12px rgba(0,0,0,.85)}
+.hero-meta{margin-bottom:18px}
+@media(max-width:900px){
+  .hero{height:min(58svh,520px);min-height:400px}
+  .hero-content{bottom:56px}
+  .hero-title{font-size:clamp(30px,9vw,42px);margin-bottom:11px}
+  .hero-kicker{font-size:11px;letter-spacing:.16em;margin-bottom:9px}
+  .hero-meta{font-size:13.5px;margin-bottom:15px}
+  .hero-actions .btn{padding:11px 20px;font-size:15px}
+  .hero-dots{bottom:22px}
+}
+/* No background blur behind navigation / search / request icons
+   (both sides) and no blur behind the request popup: solid navy
+   glass instead, so nothing smears under the pills. */
+#topNav::before{backdrop-filter:none;-webkit-backdrop-filter:none;
+  background:linear-gradient(180deg,rgba(5,8,26,.92),rgba(5,8,26,.55) 55%,transparent)}
+.nav-links a,.nav-right .nav-icon,.nav-req,.nav-search-form,
+#bottomNav a,.overlay-pop,.detail-overlay{
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+.nav-links a,.nav-right .nav-icon,.nav-req{
+  background:rgba(10,17,44,.88);border-color:rgba(140,170,255,.22);
+  box-shadow:0 10px 28px rgba(2,6,24,.5)}
+.nav-links a:hover,.nav-right .nav-icon:hover,.nav-req:hover{
+  background:rgba(24,38,88,.95)}
+.nav-links a.active{background:#fff;color:#0a0f2a}
+.nav-right .nav-icon.tg{background:linear-gradient(145deg,#37aee2,#1e96c8)}
+.nav-search-form{background:rgba(8,13,36,.97);border-color:rgba(140,170,255,.4)}
+.nav-search-drop,.panel{background:#0c1533;border-color:rgba(140,170,255,.2)}
+.overlay-pop,.detail-overlay{background:rgba(3,5,18,.82)}
+.overlay-pop .modal-card{background:linear-gradient(165deg,#101c46,#0a1230 60%,#0d1030);
+  border:1px solid rgba(140,170,255,.24)}
+.req-field input,.req-field textarea{background:rgba(8,13,36,.9);
+  border-color:rgba(140,170,255,.3)}
+@media(max-width:820px){
+  #bottomNav a{background:rgba(9,15,40,.94);
+    border-color:rgba(140,170,255,.22)}
+  #bottomNav a.active{background:linear-gradient(120deg,#ff2d55,#ff9500);
+    color:#fff}
+  #bottomNav a.active svg{color:#fff}
+  /* footer already clears the bottom bar; the old body padding
+     doubled that space under the footer on phones */
+  body{padding-bottom:0}
+}
+/* Impressive glass movie cards on the navy tone: translucent
+   blue glass, hairline light border, red brand glow at the base. */
+.card{padding:6px 6px 9px;border-radius:15px;
+  background:linear-gradient(165deg,rgba(52,82,160,.36),
+    rgba(15,26,64,.58) 52%,rgba(255,45,85,.12) 130%);
+  border:1px solid rgba(140,170,255,.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),
+    0 16px 36px rgba(2,6,24,.5)}
+.card .poster{border-radius:10px;background:#101c46}
+.card-meta{padding:1px 3px 0}
+.card:focus-within .poster,.card:hover .poster{
+  box-shadow:0 18px 40px rgba(2,6,24,.7),0 8px 26px rgba(255,45,85,.22)}
+.rank-num{color:#0a1230;-webkit-text-stroke-color:rgba(140,170,255,.55)}
+/* Skeleton = real layout geometry (mobile first): same hero
+   content position, same row gutter/track padding, same glass
+   card box, serial grid on section pages. */
+.skl{background:linear-gradient(100deg,rgba(140,170,255,.10) 40%,
+  rgba(190,210,255,.22) 50%,rgba(140,170,255,.10) 60%);
+  background-size:200% 100%}
+.skl-hero{background:linear-gradient(150deg,#12204a,#0a1230 60%,#2b0a1e)}
+.skl-meta{width:170px;height:15px;margin-bottom:18px;border-radius:99px}
+.skl-toggle{width:150px;height:34px;border-radius:99px;flex:none}
+.skl-page{padding-top:26px;min-height:0}
+.skl-card{padding:6px 6px 9px;border-radius:15px;
+  background:linear-gradient(165deg,rgba(52,82,160,.30),
+    rgba(15,26,64,.5) 55%,rgba(255,45,85,.10) 130%);
+  border:1px solid rgba(140,170,255,.18)}
+.skl-card .skl-poster{border-radius:10px}
+.skl-track{padding:16px var(--pad)}
+.skl-pagehead{width:min(300px,70%);height:30px;margin-bottom:12px}
+.skl-pagesub{margin-bottom:26px}
+@media(max-width:900px){
+  .skl-track{padding:16px 14px}
+  .skl-hero .hero-content{bottom:56px;left:20px;right:20px}
+  .skl-title{height:40px;margin-bottom:11px}
+  .skl-meta{margin-bottom:15px}
+  .skl-page{padding-top:20px}
+}
+/* Detail: precise + compact, never a long page on the phone.
+   Left small column = poster + small Streaming panel; right =
+   simple overview + small details list; screenshots and cast
+   slide sideways (one shot visible + peek, smooth snap);
+   episodes behind the season dropdown. */
+.detail-page{background:transparent}
+.detail-page .detail-hero{height:clamp(330px,52svh,520px);
+  min-height:330px;max-height:520px;background:#0a1230}
+.detail-back{background:rgba(9,15,40,.78);backdrop-filter:none;
+  -webkit-backdrop-filter:none;border-color:rgba(140,170,255,.3)}
+.detail-info .syn{display:-webkit-box;-webkit-line-clamp:4;
+  -webkit-box-orient:vertical;overflow:hidden;line-height:1.62;
+  color:#e6e9f5}
+.detail-info .syn.open{-webkit-line-clamp:unset}
+.syn-more{color:#ff8ba0;font-weight:800;font-size:13.5px;
+  padding:6px 2px;min-height:36px}
+.syn-more:hover{color:#fff}
+.detail-streaming{background:linear-gradient(165deg,rgba(52,82,160,.30),
+  rgba(13,22,54,.62));border-color:rgba(140,170,255,.22)}
+.info-grid{gap:0 22px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.info-cell{background:none;border:0;border-top:1px solid var(--line);
+  border-radius:0;padding:10px 2px}
+.info-cell>b{margin-bottom:4px;font-size:10.5px}
+.info-cell>span{font-size:14px}
+.detail-details{margin-top:18px}
+.detail-details>h2{font-size:18px;margin-bottom:8px}
+.detail-sec-head{display:flex;align-items:center;gap:14px;
+  flex-wrap:wrap;margin-bottom:6px}
+.detail-sec-head h2{margin:0}
+.season-pick{display:flex;align-items:center;gap:9px;margin-left:auto}
+.season-pick label{font-size:12px;font-weight:800;color:var(--mut);
+  letter-spacing:.08em;text-transform:uppercase}
+.season-box{position:relative;display:inline-flex;align-items:center}
+.season-box select{appearance:none;-webkit-appearance:none;
+  background:rgba(10,17,44,.92);color:#fff;font-weight:800;
+  font-size:14.5px;border:1px solid rgba(140,170,255,.35);
+  border-radius:11px;padding:10px 38px 10px 14px;min-height:44px;
+  cursor:pointer}
+.season-box select:focus{border-color:#fff;outline:none}
+.season-box svg{position:absolute;right:12px;pointer-events:none;
+  color:#c9d6ff}
+.season-count{font-size:13px;margin:2px 0 10px}
+.ep{padding:11px 8px;gap:13px}
+.ep .thumb{width:112px;border-radius:8px;background:#101c46}
+.ep .info p{-webkit-line-clamp:2}
+.cast-track,.shot-track{display:flex;gap:12px;overflow-x:auto;
+  overflow-y:hidden;padding:4px 2px 12px;scrollbar-width:none;
+  scroll-snap-type:x proximity;scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.cast-track::-webkit-scrollbar,.shot-track::-webkit-scrollbar{display:none}
+.cast-track .cast{flex:none;width:84px;scroll-snap-align:start}
+.cast-track .cast .face{width:66px;height:66px}
+.shot-track .shot{flex:0 0 min(460px,86%);width:auto;
+  aspect-ratio:16/9;border-radius:12px;scroll-snap-align:start;
+  background:#101c46;border:1px solid rgba(140,170,255,.18)}
+@media(max-width:820px){
+  .detail-page .detail-hero{height:clamp(300px,46svh,420px);
+    min-height:300px;max-height:420px}
+  .detail-page .detail-hero h1{font-size:clamp(24px,7vw,32px);
+    margin-bottom:10px}
+  .detail-hero-meta{font-size:12.5px;margin-bottom:12px;row-gap:6px}
+  .detail-page .hero-actions .btn{min-height:44px;padding:10px 18px;
+    font-size:15px}
+  .detail-main{grid-template-columns:104px minmax(0,1fr);gap:15px}
+  .detail-poster-col{margin-top:16px}
+  .detail-poster-box{width:104px}
+  .detail-streaming{padding:11px 12px;margin-top:11px}
+  .detail-streaming h2{font-size:10.5px;margin-bottom:8px}
+  .stream-row{padding:7px 0}
+  .stream-row>span{font-size:12px}
+  .ott-chip{min-height:29px;padding:5px 10px;font-size:13px}
+  .detail-info{display:block;padding-top:16px;min-width:0}
+  .detail-info .syn{padding-top:0;font-size:14px;line-height:1.58}
+  .detail-details{grid-column:auto;margin-top:14px}
+  .info-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+  .info-cell{padding:8px 1px}
+  .info-cell>span{font-size:13px}
+  .detail-page .detail-sec{margin-top:26px}
+  .detail-sec h2{font-size:18px;margin-bottom:12px}
+  .ep{padding:10px 4px;gap:11px}
+  .ep .num{width:22px;font-size:17px}
+  .ep .thumb{width:92px}
+  .ep .info b{font-size:14px}
+  .ep .info p{font-size:12.5px}
+  .cast-track .cast{width:76px}
+  .cast-track .cast .face{width:60px;height:60px}
+  .shot-track .shot{flex-basis:86%}
+  .season-pick{margin-left:auto}
+}
+@media(max-width:380px){
+  .detail-main{grid-template-columns:94px minmax(0,1fr);gap:13px}
+  .detail-poster-box{width:94px}
+  .ep .thumb{width:80px}
+}
+/* Footer: compact navy glass bar, tidy on phone + PC. */
+.site-footer{margin-top:22px}
+.footer-shell{background:
+  radial-gradient(60% 130% at 0% 0%,rgba(255,45,85,.18),transparent 55%),
+  radial-gradient(55% 130% at 100% 0%,rgba(255,149,0,.12),transparent 55%),
+  linear-gradient(160deg,#101c46,#080f2c);
+  border:1px solid rgba(140,170,255,.2);border-radius:18px;
+  padding:16px clamp(16px,3vw,26px) 13px}
+.footer-caption{color:#c9d6ff}
+.footer-links a,.footer-links button{color:#c9d6ff}
+.footer-links a:hover,.footer-links button:hover{color:#fff}
+@media(max-width:820px){
+  .site-footer{padding:0 12px calc(92px + env(safe-area-inset-bottom,0px))}
+  .footer-shell{padding:15px 16px 11px}
+  .footer-simple{gap:4px}
+  .footer-links{gap:0 13px}
+  .footer-links a,.footer-links button{min-height:40px;font-size:13px}
+  .footer-caption{font-size:12px}
+}
+
+/* card genre label fits beside the S mark (glass padding) */
+.poster .p-genre{font-size:8.5px;letter-spacing:.13em;
+  max-width:calc(100% - 38px)}
+
+/* ===== v1.0.32 owner: prototype public, black+navy, compact detail =====
+   Home/Movies/Series/Animation/OTT as prototype; Request popup and
+   inbuilt player stay the production ones; footer keeps its old
+   features (Request Title/Help/Terms/Privacy/DMCA/Join Telegram +
+   STREAMX logo) in the new colour. */
+:root{--bg:#05070f;--bg2:#080d1e;--panel:#0a1128;--panel2:#0e1838;
+  --line:rgba(140,170,255,.15)}
+body{background:
+  radial-gradient(85% 42% at 86% -6%,rgba(255,45,85,.16),transparent 62%),
+  radial-gradient(70% 40% at 4% 0%,rgba(30,62,150,.28),transparent 66%),
+  linear-gradient(180deg,#070c1e 0,#05070f 420px,#03050c 100%);
+  background-color:#05070f}
+.hero-zone{background:
+  radial-gradient(80% 66% at 84% -6%,rgba(255,45,85,.22),transparent 64%),
+  radial-gradient(60% 56% at 6% 0%,rgba(34,70,170,.32),transparent 70%),
+  linear-gradient(180deg,#080f28 0,#050a1c 72%,var(--bg) 100%)}
+/* rows denser: less distance between one row and the next */
+.rows{margin-top:10px}
+.row{margin-bottom:6px}
+.row-track{padding-top:10px;padding-bottom:10px}
+@media(max-width:900px){.rows{margin-top:10px}.row{margin-bottom:2px}}
+/* detail backdrop smaller, page still full-cover */
+.detail-page .detail-hero{height:clamp(300px,44svh,440px);
+  min-height:300px;max-height:440px}
+.detail-page .detail-hero h1{font-size:clamp(28px,3.6vw,44px)}
+.detail-poster-col{margin-top:-64px}
+@media(max-width:820px){
+  .detail-page .detail-hero{height:clamp(260px,40svh,340px);
+    min-height:260px;max-height:340px}
+  .detail-poster-col{margin-top:14px}
+}
+/* screenshots + cast smaller (big images pixelate / look bad):
+   slide tracks stay, tiles shrink */
+.shot-track .shot{flex:0 0 min(320px,72%)}
+.cast-track .cast{width:72px}
+.cast-track .cast .face{width:56px;height:56px}
+.cast-grid{grid-template-columns:repeat(auto-fill,minmax(78px,1fr))}
+@media(max-width:820px){
+  .shot-track .shot{flex-basis:min(72%,280px)}
+  .cast-track .cast{width:64px}
+  .cast-track .cast .face{width:50px;height:50px}
+  .cast-grid{grid-template-columns:repeat(auto-fill,minmax(66px,1fr))}
+}
+/* footer: old features, new black+navy/red colour, clean */
+.footer-shell{background:
+  radial-gradient(55% 130% at 0% 0%,rgba(255,45,85,.20),transparent 55%),
+  radial-gradient(50% 130% at 100% 0%,rgba(255,149,0,.13),transparent 55%),
+  linear-gradient(160deg,#0a1330,#05081a);
+  border-color:rgba(140,170,255,.2)}
+.footer-links a:hover,.footer-links button:hover{color:#ffb3c2}
+
+/* ===== v1.0.33 owner: detail backdrop smaller + one group =====
+   Backdrop stays (needed) but shorter/precise; overview, details,
+   episodes, cast and screenshots sit in ONE group with ONE border
+   — no separate bordered groups / border lines between them.
+   Text smaller, PC page shorter; mobile geometry guarded so the
+   group never overflows or breaks on iPhone. */
+.detail-page .detail-hero{height:clamp(240px,36svh,360px);
+  min-height:240px;max-height:360px}
+.detail-page .detail-hero-content{bottom:20px}
+.detail-page .detail-hero h1{font-size:clamp(24px,3vw,36px);
+  margin-bottom:9px}
+.detail-hero-meta{font-size:12.5px;margin-bottom:11px;row-gap:6px}
+.detail-page .hero-actions{gap:8px}
+.detail-page .hero-actions .btn{min-height:42px;padding:9px 17px;
+  font-size:14.5px}
+.detail-group{margin-top:16px;padding:18px 20px 8px;border-radius:18px;
+  background:linear-gradient(165deg,rgba(52,82,160,.20),
+    rgba(10,17,44,.55) 55%,rgba(255,45,85,.06) 135%);
+  border:1px solid rgba(140,170,255,.20);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),
+    0 18px 42px rgba(2,6,24,.45);min-width:0;overflow:hidden}
+.detail-group .detail-main{grid-template-columns:180px minmax(0,1fr);
+  gap:22px}
+.detail-group .detail-poster-col{margin-top:0}
+.detail-group .detail-poster-box{width:180px;border-radius:12px}
+.detail-group .detail-page .poster-thumb,
+.detail-group .poster-thumb{width:180px}
+/* no inner borders: streaming / info cells / stream rows / episodes */
+.detail-group .detail-streaming{background:none;border:0;
+  box-shadow:none;margin-top:12px;padding:0 2px}
+.detail-group .stream-row{border-top:0;padding:5px 0}
+.detail-group .info-cell{border-top:0;padding:6px 2px}
+.detail-group .ep{border-top:0;padding:8px 6px}
+.detail-group .shot-track .shot{border:0}
+/* smaller text, shorter PC page */
+.detail-info{padding-top:2px}
+.detail-info .syn{font-size:14px;line-height:1.55;max-width:760px}
+.syn-more{font-size:12.5px;min-height:32px;padding:4px 2px}
+.detail-details{margin-top:12px}
+.detail-details>h2{font-size:15px;margin-bottom:6px}
+.info-grid{gap:2px 20px}
+.info-cell>b{font-size:10px;margin-bottom:2px}
+.info-cell>span{font-size:13px;line-height:1.45}
+.detail-streaming h2{font-size:11px;margin-bottom:6px}
+.stream-row>b{font-size:10px;margin-bottom:3px}
+.stream-row>span{font-size:12.5px;line-height:1.45}
+.detail-page .detail-sec{margin-top:20px}
+.detail-sec h2{font-size:15.5px;margin-bottom:9px}
+.season-count{font-size:12px;margin:0 0 6px}
+.ep .info b{font-size:13.5px}
+.ep .info p{font-size:12px;line-height:1.45}
+.ep .thumb{width:96px}
+.cast-track,.shot-track{gap:10px;padding:2px 2px 10px}
+.cast-track .cast{width:64px}
+.cast-track .cast .face{width:50px;height:50px}
+.cast b{font-size:11.5px}
+.cast span{font-size:10.5px}
+.shot-track .shot{flex:0 0 min(280px,68%)}
+.detail-group .leaderboard-ad{margin:14px auto 6px}
+@media(max-width:820px){
+  .detail-page .detail-hero{height:clamp(210px,32svh,280px);
+    min-height:210px;max-height:280px}
+  .detail-page .detail-hero-content{bottom:14px}
+  .detail-page .detail-hero h1{font-size:clamp(21px,6.2vw,27px);
+    margin-bottom:7px}
+  .detail-hero-meta{font-size:11.5px;margin-bottom:9px}
+  .detail-page .hero-actions .btn{min-height:42px;padding:9px 15px;
+    font-size:14px}
+  .detail-group{margin-top:12px;padding:14px 14px 4px;
+    border-radius:15px}
+  .detail-group .detail-main{grid-template-columns:96px minmax(0,1fr);
+    gap:14px}
+  .detail-group .detail-poster-box{width:96px;border-radius:10px}
+  .detail-group .poster-thumb{width:96px}
+  .detail-info .syn{font-size:13px;line-height:1.52}
+  .info-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 14px}
+  .info-cell>span{font-size:12.5px}
+  .detail-page .detail-sec{margin-top:16px}
+  .detail-sec h2{font-size:14.5px;margin-bottom:8px}
+  .ep .thumb{width:82px}
+  .cast-track .cast{width:58px}
+  .cast-track .cast .face{width:46px;height:46px}
+  .shot-track .shot{flex-basis:min(68%,240px)}
+}
+@media(max-width:380px){
+  .detail-group .detail-main{grid-template-columns:86px minmax(0,1fr);
+    gap:12px}
+  .detail-group .detail-poster-box{width:86px}
+  .detail-group .poster-thumb{width:86px}
+  .ep .thumb{width:72px}
+}
+
+/* ===== v1.0.34 owner: hero clean, skeleton below hero, no nav blur,
+   Explore All filters, Animation isolated =====
+   Hero text is genre/category + name + rating + year only (the
+   overview/story line stays removed in Hero.jsx). Navigation
+   keeps its exact shape, but every blur layer behind the logo,
+   links, search/request/Telegram icons and the mobile bottom
+   bar is removed — solid navy pills only, so no smeared light
+   band appears under STREAMX when the hero is bright. */
+#topNav,#topNav.solid,#topNav .logo,#topNav .logo-link,
+.nav-links a,.nav-right .nav-icon,.nav-req,.nav-search-form,
+.nav-search-drop,#bottomNav,#bottomNav a{
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+#topNav::before{content:none;display:none;background:none;
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  -webkit-mask-image:none;mask-image:none}
+/* Trending Now / first row NEVER enters the hero, loaded or
+   skeleton, on any page: rows always start below the hero
+   frame with a real gap (the old negative pull-up is dead). */
+.hero-zone{margin-bottom:0}
+.hero-zone + .rows,.catalog-skeleton .rows{
+  margin-top:14px;position:relative;z-index:auto}
+@media(max-width:900px){
+  .hero-zone + .rows,.catalog-skeleton .rows{margin-top:12px}
+  .catalog-skeleton .hero-zone{padding-bottom:12px}
+}
+/* Explore All filters: All / Trending / genre chips in one
+   sideways-scroll row (phone-safe, no page overflow, 44px
+   touch target), solid navy — no blur. Skeleton chips match. */
+.row-filters{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;
+  padding:2px 2px 16px;margin-top:2px;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.row-filters::-webkit-scrollbar{display:none}
+.row-filter{flex:none;display:inline-flex;align-items:center;gap:7px;
+  min-height:44px;padding:9px 15px;border-radius:99px;
+  background:rgba(10,17,44,.92);color:#dbe4ff;font-weight:800;
+  font-size:13.5px;border:1px solid rgba(140,170,255,.28);
+  cursor:pointer;white-space:nowrap;
+  transition:background .18s,color .18s,border-color .18s}
+.row-filter span{font-size:11px;font-weight:900;color:#9db4f2;
+  background:rgba(140,170,255,.14);border-radius:99px;
+  padding:2px 7px}
+.row-filter:hover{background:rgba(24,38,88,.96);color:#fff}
+.row-filter.on{background:linear-gradient(120deg,#ff2d55,#ff9500);
+  border-color:transparent;color:#fff}
+.row-filter.on span{background:rgba(255,255,255,.22);color:#fff}
+.row-filter:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.skl-filter-chip{flex:none;width:92px;height:44px;border-radius:99px}
+@media(max-width:620px){
+  .row-filters{gap:7px;padding-bottom:14px}
+  .row-filter{min-height:42px;padding:8px 13px;font-size:13px}
+  .skl-filter-chip{width:82px;height:42px}
+}
+
+/* ===== v1.0.35 owner: detail Play big, Trailer/Share circles =====
+   Public site is locked; only the detail action row changes.
+   Play is the one big button. Trailer and Share are small
+   circle icon buttons with no text label, so Play + Trailer +
+   Share fit one line on mobile (no wrap, no squeeze) and sit
+   centre-aligned with Play on PC. Solid navy, no blur.
+   Trailer still opens its popup; Share still creates/copies
+   the canonical link. A future Download icon joins as a
+   fourth circle in the same row. */
+.detail-page .hero-actions{align-items:center;gap:10px}
+.detail-page .hero-actions .detail-play-btn{min-height:50px;
+  padding:12px 30px;font-size:16.5px;border-radius:10px;gap:10px}
+.detail-circle-btn{width:44px;height:44px;min-height:44px;padding:0;
+  border-radius:50%;display:inline-grid;place-items:center;flex:none;
+  background:rgba(10,17,44,.78);color:#fff;cursor:pointer;
+  border:1.5px solid rgba(255,255,255,.55);
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  transition:background .18s,border-color .18s,transform .15s}
+.detail-circle-btn:hover{background:rgba(24,38,88,.92);
+  border-color:#fff}
+.detail-circle-btn:active{transform:scale(.96)}
+.detail-circle-btn:focus-visible{outline:2px solid #fff;
+  outline-offset:2px}
+.detail-circle-btn.copied{background:linear-gradient(120deg,#ff2d55,#ff9500);
+  border-color:transparent}
+/* Remind bell (not-playable state) matches the circle row. */
+.detail-page .hero-actions .icon-btn{width:44px;height:44px;flex:none;
+  background:rgba(10,17,44,.78);backdrop-filter:none;
+  -webkit-backdrop-filter:none}
+/* Skeleton mirrors the real row: big Play + two circles. */
+.skl-actions{align-items:center;gap:10px}
+.skl-btn-play{width:138px;height:50px;border-radius:10px}
+.skl-btn-circle{width:44px;height:44px;border-radius:50%;flex:none}
+@media(max-width:820px){
+  .detail-page .hero-actions{gap:9px}
+  .detail-page .hero-actions .detail-play-btn{min-height:48px;
+    padding:11px 25px;font-size:15.5px}
+  .skl-btn-play{width:124px;height:48px}
+}
+@media(max-width:380px){
+  .detail-page .hero-actions{gap:8px}
+  .detail-page .hero-actions .detail-play-btn{padding:11px 21px}
+}
