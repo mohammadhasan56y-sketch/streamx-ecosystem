@@ -1,0 +1,69 @@
+/* Discover groups (preview-2): each group is one long line,
+   never a poster row. Mobile simple: full-width lines, no
+   horizontal overflow, big tap targets. */
+.dgroups{display:flex;flex-direction:column;gap:10px}
+.dgroup{display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  padding:16px 18px;border-radius:14px;cursor:pointer;
+  background:var(--panel);
+  border:1px solid var(--line);
+  color:inherit;font:inherit;min-height:60px;box-sizing:border-box}
+.dgroup:hover{border-color:var(--red)}
+.dgroup b{font-size:16px;letter-spacing:-.01em;overflow-wrap:anywhere}
+.dgroup .dgroup-kind{display:block;font-size:12px;opacity:.65;margin-top:2px}
+.dgroup .dgroup-chev{margin-left:auto;flex:none;opacity:.6;display:grid;place-items:center}
+.dgroup .dgroup-chev svg{width:20px;height:20px}
+.dpager{display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap;margin:16px 0}
+.dpager .dpager-page{font-size:13px;opacity:.75}
+.dpager .btn{min-height:44px}
+.dhead-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 6px}
+.dhead-row h3{font-size:18px;margin:0;overflow-wrap:anywhere}
+.poster .dbtns{display:flex;gap:8px;margin-top:8px}
+.poster .dbtns .btn{width:auto;margin-top:0;min-height:42px}
+.poster .dbtns .btn.primary{flex:1;min-width:0}
+@media(max-width:560px){
+  .dgroup{padding:14px 16px;min-height:56px}
+  .dgroup b{font-size:15px}
+  .dpager .btn{flex:1}
+}
+
+/* Prototype Discover: compact toolbar, group tiles, dense
+   poster grid, title/meta below the art. Theme vars only. */
+.sxproto-disc-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.sxproto-disc-tabs{margin-bottom:0}
+.sxproto-disc-tabs button{padding:7px 14px;min-height:36px;font-size:13px;
+  color:var(--muted)}
+.sxproto-disc-tabs button:hover{color:var(--text)}
+.sxproto-disc-tabs button.on{background:var(--selected-bg,#f5f5f3);
+  color:var(--selected-text,#111114);border-color:var(--selected-bg,#f5f5f3)}
+.sxproto-disc-types button{padding:6px 12px;min-height:32px;font-size:12.5px}
+.sxproto-disc-search{margin-bottom:14px}
+.sxproto-disc-search .search{background:var(--input-bg,var(--panel))}
+.sxproto-disc-grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px}
+.sxproto-disc-card{min-width:0}
+.sxproto-disc-card .art{padding:0}
+.sxproto-disc-src{position:absolute;bottom:9px;left:9px;z-index:3;
+  background:rgba(0,0,0,.62);color:#fff;font-size:10.5px;font-weight:800;
+  letter-spacing:.04em;padding:3px 8px;border-radius:99px}
+.sxproto-disc-meta{padding:8px 2px 0;min-width:0}
+.sxproto-disc-meta b{display:block;font-size:13.5px;line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sxproto-disc-meta span{display:block;font-size:12px;color:var(--faint);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.sxproto-disc-card .dbtns{margin-top:8px}
+.sxproto-disc-card .dbtns .btn{min-height:38px;font-size:12.5px;padding:6px 10px}
+.sxproto-disc-empty{border:1px solid var(--line);border-radius:var(--r,14px);
+  background:var(--panel);padding:6px 14px;max-width:640px}
+.sxproto-disc-empty .empty{padding:18px 8px}
+/* Groups: compact tiles in a grid, not full-width long lines */
+.dgroups{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.dgroup{padding:13px 15px;min-height:54px;border-radius:12px}
+.dgroup:hover{border-color:var(--line2)}
+.dgroup b{font-size:14.5px}
+.dpager{margin:12px 0}
+.dpager .btn{min-height:38px}
+@media(max-width:560px){
+  .sxproto-disc-grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:11px}
+  .dgroups{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+  .dgroup{padding:12px 13px;min-height:52px}
+}

@@ -1,0 +1,34 @@
+/* Auto Post (prototype): one sticky Save bar for every section,
+   compact cards, phone preview dark in both themes.
+   Theme colours come from the shared variables only. */
+.sxproto-ap .card{padding:14px 16px}
+.sxproto-ap .rowline{padding:10px 2px}
+.sxproto-ap .chead{margin-bottom:10px}
+.sxproto-ap .kcard{padding:14px 16px}
+
+/* sticky save bar: unsaved indicator + the page's one Save */
+.sxproto-savebar{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  z-index:30;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  margin-top:4px;padding:10px 12px 10px 16px;background:var(--panel);
+  border:1px solid var(--line2);border-radius:var(--r);box-shadow:var(--shadow)}
+.sxproto-dot{width:9px;height:9px;border-radius:50%;flex:none;
+  background:var(--green)}
+.sxproto-dot.on{background:var(--amber)}
+.sxproto-savetext{flex:1;min-width:min(220px,100%);font-size:13px;font-weight:700}
+.sxproto-savetext .muted{font-weight:600}
+.sxproto-savebar .btn{flex:none;min-width:104px;justify-content:center}
+@media(max-width:560px){
+  .sxproto-savebar{padding:9px 10px 9px 13px}
+  .sxproto-savebar .btn{min-width:92px}
+}
+
+/* live phone preview: a dark social surface in BOTH themes —
+   force its text light so the white theme cannot darken it */
+.sxproto-phone{background:#0e1621;border-color:#1f2c3a;color:#e8eef5}
+.sxproto-phone .ph{border-bottom-color:#1a2634}
+.sxproto-phone .ph b{color:#fff}
+.sxproto-phone .tgpost{background:#17212b}
+.sxproto-phone .tgpost .bnr b{color:#fff}
+.sxproto-phone .tgpost .cap{color:#dbe4ee}
+.sxproto-phone .tgpost .watch{background:#1d2b3a;color:#5eb5f7;
+  border-top-color:#243447}

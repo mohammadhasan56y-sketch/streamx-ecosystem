@@ -1,0 +1,22 @@
+/* Backup (prototype): copies as one compact table, restore as a
+   danger-zone secondary. Theme colours from shared variables. */
+.sxproto-bk .card{padding:14px 16px}
+.sxproto-bk .rowline{padding:10px 2px}
+.sxproto-bk .chead{margin-bottom:10px}
+
+.sxproto-bk-scroll{overflow-x:auto;max-width:100%;
+  -webkit-overflow-scrolling:touch}
+.sxproto-bk-table{width:100%;min-width:660px;border-collapse:collapse;
+  font-size:13px}
+.sxproto-bk-table th{text-align:left;font-size:11px;font-weight:800;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--faint);
+  padding:8px 10px;border-bottom:1px solid var(--line2);white-space:nowrap}
+.sxproto-bk-table td{padding:10px;border-bottom:1px solid var(--line);
+  vertical-align:middle;color:var(--text)}
+.sxproto-bk-table tbody tr:last-child td{border-bottom:0}
+.sxproto-bk-table tbody tr:hover td{background:var(--hover-bg)}
+.sxproto-bk-table .sxproto-bk-sub{display:block;margin-top:2px;
+  font-size:12px;color:var(--muted)}
+.sxproto-bk-table .sxproto-bk-actions{white-space:nowrap;text-align:right}
+.sxproto-bk-table .sxproto-bk-actions .btn{margin-left:7px}
+.sxproto-bk-checksum{font-size:12px;color:var(--muted);word-break:break-all}

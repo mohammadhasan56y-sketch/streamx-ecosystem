@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 80">
+  <defs>
+    <linearGradient id="sxWord" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FF2D55"/>
+      <stop offset="0.55" stop-color="#FF3B30"/>
+      <stop offset="1" stop-color="#FF9500"/>
+    </linearGradient>
+  </defs>
+  <text x="6" y="59" font-family="Arial, Helvetica, sans-serif" font-size="56" font-weight="800" letter-spacing="1"><tspan fill="url(#sxWord)">S</tspan><tspan fill="#FFFFFF">tream</tspan><tspan fill="url(#sxWord)">X</tspan></text>
+</svg>

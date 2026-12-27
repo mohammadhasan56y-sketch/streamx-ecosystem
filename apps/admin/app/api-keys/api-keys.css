@@ -1,0 +1,41 @@
+/* Prototype API Keys: compact table, masked values, only
+   failures highlighted. Theme vars only. */
+.sxproto-keys-tabs{margin-bottom:12px;max-width:100%;overflow-x:auto}
+.sxproto-keys-tabs button{color:var(--muted)}
+.sxproto-keys-tabs button:hover{color:var(--text)}
+.sxproto-keys-tabs button.on{background:var(--selected-bg,#f5f5f3);
+  color:var(--selected-text,#111114)}
+.sxproto-keys-panel{background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--r,14px);padding:14px 16px}
+.sxproto-keys-head,.sxproto-keys-row{display:grid;gap:12px;align-items:center;
+  grid-template-columns:minmax(0,1.7fr) minmax(0,1.5fr) .95fr auto}
+.sxproto-keys-head{padding:0 4px 8px;font-size:11px;font-weight:800;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
+.sxproto-keys-row{padding:9px 4px;border-top:1px solid var(--line);
+  border-radius:8px}
+.sxproto-keys-row:hover{background:var(--hover-bg,rgba(255,255,255,.03))}
+.sxproto-keys-row.is-failed{background:rgba(255,45,85,.06);
+  box-shadow:inset 2px 0 0 var(--red,#ff2d55)}
+.sxproto-keys-name{display:flex;gap:11px;align-items:center;min-width:0}
+.sxproto-keys-name b{display:block;font-size:13.5px;overflow-wrap:anywhere}
+.sxproto-keys-name span{display:block;font-size:12px;color:var(--faint)}
+.sxproto-keys-name .sxproto-keys-error{color:var(--danger-text,#ff8296)}
+.sxproto-keys-logo{width:36px;height:36px;border-radius:10px;flex:none;
+  display:grid;place-items:center;font-weight:800;color:#fff;line-height:1}
+.sxproto-keys-masked{color:var(--muted);min-width:0;overflow-wrap:anywhere}
+.sxproto-keys-masked span{display:block}
+.sxproto-keys-ok{display:inline-flex;align-items:center}
+.sxproto-keys-dot{width:8px;height:8px;border-radius:99px;
+  background:var(--green,#2fd08c);display:inline-block}
+.sxproto-keys-sr{position:absolute;width:1px;height:1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap}
+.sxproto-keys-actions{display:flex;justify-content:flex-end}
+.sxproto-keys-empty{border:1px solid var(--line);border-radius:var(--r,14px);
+  background:var(--panel);padding:4px 14px;max-width:560px}
+.sxproto-keys-empty .empty{padding:16px 8px}
+@media(max-width:860px){
+  .sxproto-keys-head{display:none}
+  .sxproto-keys-row{grid-template-columns:minmax(0,1fr) auto;row-gap:7px}
+  .sxproto-keys-name{grid-column:1/-1}
+  .sxproto-keys-actions{grid-column:1/-1;justify-content:flex-start}
+}

@@ -1,0 +1,19 @@
+/* Prototype Security: plain list kept, denser rows, risk
+   checklist. Theme vars only; tab links neutral/selected. */
+.sxproto-sec-tabs{margin-bottom:12px;max-width:100%;overflow-x:auto}
+.sxproto-sec-tabs a{padding:7px 13px;border-radius:8px;font-weight:700;
+  font-size:13px;color:var(--muted);display:inline-flex;align-items:center;
+  min-height:34px;text-decoration:none;white-space:nowrap}
+.sxproto-sec-tabs a:hover{color:var(--text)}
+.sxproto-sec-tabs a.on{background:var(--selected-bg,#f5f5f3);
+  color:var(--selected-text,#111114)}
+.sxproto-sec-card{padding:14px 16px}
+.sxproto-sec-card .rowline{padding:9px 2px;gap:12px}
+.sxproto-sec-card .chead{margin-bottom:6px}
+.sxproto-sec-mark{width:24px;height:24px;border-radius:99px;flex:none;
+  display:grid;place-items:center;font-size:12.5px;font-weight:800}
+.sxproto-sec-mark.ok{background:rgba(47,208,140,.16);
+  color:var(--green-text,#6fe3b2)}
+.sxproto-sec-mark.bad{background:rgba(255,178,36,.18);
+  color:var(--amber-text,#ffb224)}
+.sxproto-sec-risk .grow{min-width:0}

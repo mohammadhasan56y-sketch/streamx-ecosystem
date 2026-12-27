@@ -1,0 +1,105 @@
+/* ===== v1.0.53 prototype design system (owner-approved
+   streamx-admin-panel-prototype, 2026-12-27) =====
+   Imported LAST in layout.jsx. One compact system for every
+   admin page: stat strip (not giant count cards), exception
+   cards, dense tables, drag rows, sticky save bar, checklist.
+   Theme-safe: only preview/theme variables, so black and
+   white both render correctly. Red/orange = danger/warning
+   only, green = healthy, neutral = inactive/secondary. */
+
+/* compact stat strip */
+.sxproto-strip{display:flex;flex-wrap:wrap;gap:0;background:var(--panel);
+  border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:14px}
+.sxproto-strip .cell{flex:1 1 120px;min-width:110px;padding:12px 16px;
+  border-right:1px solid var(--line);text-align:left;background:none}
+.sxproto-strip .cell:last-child{border-right:0}
+button.sxproto-cell,button.cell{cursor:pointer}
+.sxproto-strip .cell:hover{background:var(--hover-bg)}
+.sxproto-strip .lab{font-size:11px;font-weight:800;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--faint)}
+.sxproto-strip .num{font-size:22px;font-weight:800;line-height:1.15;margin-top:2px}
+.sxproto-strip .sub{font-size:12px;color:var(--muted)}
+
+/* exception-first cards (Dashboard) */
+.sxproto-exc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:12px;margin-bottom:14px}
+.sxproto-exc .card{padding:14px 16px;display:flex;gap:12px;align-items:center;
+  text-align:left;width:100%;cursor:pointer}
+.sxproto-exc .card:hover{border-color:var(--line2)}
+.sxproto-exc .n{font-size:26px;font-weight:800;line-height:1}
+.sxproto-exc .t{font-weight:700;font-size:13.5px;display:block}
+.sxproto-exc .s{color:var(--muted);font-size:12.5px;display:block}
+.sxproto-exc .go{margin-left:auto;color:var(--faint);flex:none}
+.sxproto-clear{display:flex;align-items:center;gap:10px;padding:12px 16px;
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  margin-bottom:14px;font-weight:700;font-size:13.5px}
+.sxproto-clear .dot2{width:9px;height:9px;border-radius:99px;background:var(--green);flex:none}
+
+/* dense table (Library/Requests/Media/API/Backup) */
+.sxproto-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.sxproto-table th{text-align:left;font-size:11px;font-weight:800;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
+  padding:8px 10px;border-bottom:1px solid var(--line)}
+.sxproto-table td{padding:9px 10px;border-bottom:1px solid var(--line);
+  vertical-align:middle;min-width:0}
+.sxproto-table tr:last-child td{border-bottom:0}
+.sxproto-table tbody tr:hover{background:var(--hover-bg)}
+.sxproto-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* drag-order rows (Rows) */
+.sxproto-drag{display:flex;align-items:center;gap:10px;padding:9px 6px;
+  border-bottom:1px solid var(--line);border-radius:8px}
+.sxproto-drag:last-child{border-bottom:0}
+.sxproto-drag.dragging{opacity:.45;background:var(--hover-bg)}
+.sxproto-drag.dragover{box-shadow:inset 0 2px 0 var(--red)}
+.sxproto-grip{cursor:grab;color:var(--faint);flex:none;padding:4px 2px;
+  font-size:15px;line-height:1;touch-action:none}
+.sxproto-grip:active{cursor:grabbing}
+.sxproto-move{display:inline-flex;flex-direction:column;gap:0;flex:none}
+.sxproto-move button{min-height:22px;width:28px;padding:0;color:var(--muted);
+  font-size:11px;line-height:1;border-radius:6px}
+.sxproto-move button:hover{background:var(--hover2-bg);color:var(--text)}
+.sxproto-move button:disabled{opacity:.3;cursor:not-allowed}
+.sxproto-posters{display:flex;gap:4px;flex:none}
+.sxproto-posters img{width:26px;height:38px;object-fit:cover;border-radius:5px;
+  border:1px solid var(--line);background:var(--panel2)}
+.sxproto-state{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:99px;
+  border:1px solid var(--line2);color:var(--muted);white-space:nowrap}
+.sxproto-state.showing{color:var(--green-text);border-color:rgba(47,208,140,.4)}
+.sxproto-state.waiting{color:var(--amber-text);border-color:rgba(255,178,36,.4)}
+.sxproto-state.off{color:var(--faint)}
+
+/* sticky save bar (Auto Post / Add Content) */
+.sxproto-savebar{position:sticky;bottom:12px;z-index:25;display:flex;
+  align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;
+  padding:10px 14px;background:var(--panel);border:1px solid var(--line2);
+  border-radius:14px;box-shadow:var(--shadow)}
+.sxproto-savebar .dirty{font-size:12.5px;font-weight:700;color:var(--amber-text)}
+.sxproto-savebar .sp{margin-left:auto;display:flex;gap:9px;flex-wrap:wrap}
+
+/* publish checklist (Add Content sticky preview) */
+.sxproto-check{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:13px}
+.sxproto-check li{display:flex;gap:9px;align-items:flex-start;color:var(--muted)}
+.sxproto-check li.ok{color:var(--text)}
+.sxproto-check .mark{flex:none;width:18px;height:18px;border-radius:99px;
+  display:grid;place-items:center;font-size:11px;font-weight:800;
+  border:1px solid var(--line2);color:var(--faint)}
+.sxproto-check li.ok .mark{background:rgba(47,208,140,.14);
+  border-color:rgba(47,208,140,.45);color:var(--green-text)}
+
+/* small empty panel (not a full-page card) */
+.sxproto-empty{max-width:440px;margin:28px auto;text-align:center;
+  padding:26px 20px;background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--r);color:var(--muted);font-size:13.5px}
+.sxproto-empty b{color:var(--text);display:block;font-size:15px;margin-bottom:4px}
+.sxproto-empty .btn{margin-top:14px}
+
+/* secondary actions stay neutral — gradient is Publish/Save only */
+.btn.neutral{background:var(--btn-bg);border:1px solid var(--line2);color:var(--text)}
+.btn.neutral:hover{background:var(--btn-hover-bg)}
+
+@media(max-width:700px){
+  .sxproto-strip .cell{flex-basis:45%;border-bottom:1px solid var(--line)}
+  .sxproto-posters{display:none}
+  .sxproto-exc{grid-template-columns:1fr}
+}
